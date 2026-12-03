@@ -1575,16 +1575,22 @@ description.
 
 This example shows a catalog for a media producer offering VOD (video on-demand)
 non-live content. The content is LOC packaged, and includes time-aligned audio
-and video tracks.
+and video tracks, along with a media timeline track.
 
 
 ~~~json
 {
   "version": "draft-02",
+  "isComplete": true,
   "tracks": [
     {
+      "name": "history",
+      "packaging": "mediatimeline",
+      "isLive": false,
+      "depends": [1]
+    },
+    {
       "name": "video",
-      "namespace": "movies.example.com/assets/boy-meets-girl-season3/episode5",
       "packaging": "loc",
       "isLive": false,
       "trackDuration": 8072340,
@@ -1598,7 +1604,6 @@ and video tracks.
     },
     {
       "name": "audio",
-      "namespace": "movies.example.com/assets/boy-meets-girl-season3/episode5",
       "packaging": "loc",
       "isLive": false,
       "trackDuration": 8072340,
