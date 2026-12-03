@@ -5,8 +5,8 @@
 Media Over QUIC                                                   W. Law
 Internet-Draft                                                    Akamai
 Intended status: Informational                             S. Nandakumar
-Expires: 16 May 2027                                               Cisco
-                                                        12 November 2026
+Expires: 6 June 2027                                               Cisco
+                                                         3 December 2026
 
 
                          MOQT Streaming Format
@@ -49,7 +49,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 16 May 2027.
+   This Internet-Draft will expire on 6 June 2027.
 
 Copyright Notice
 
@@ -286,8 +286,8 @@ Table of Contents
       as well as across tracks with variable group durations
       (Section 6.3);
 
-   *  how (Section 4.4) and token-based authorization (Section 11.5) are
-      signalled.
+   *  how content protection (Section 4.4) and token-based authorization
+      (Section 11.5) are signalled.
 
    *  how to initiate subscribers to publish tracks, such as might be
       used to report logs and metrics to an analytics system (Section 9,
@@ -4252,9 +4252,9 @@ moqt://relay.example.com/moqt#msf:namespace--name&cat=eyJhbGciOiJFZERTQSJ9...
    [MVFTS]    Ugur, D., Gürel, Z., and A. C. Begen, "Subscriber-Side
               Multi-Variant Fast Track Switching for MOQT", Work in
               Progress, Internet-Draft, draft-ugur-moq-fast-switching-
-              00, 13 October 2026,
+              01, 15 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-ugur-moq-
-              fast-switching-00>.
+              fast-switching-01>.
 
    [RFC5905]  Mills, D., Martin, J., Ed., Burbank, J., and W. Kasch,
               "Network Time Protocol Version 4: Protocol and Algorithms
