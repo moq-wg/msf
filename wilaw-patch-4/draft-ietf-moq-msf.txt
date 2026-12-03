@@ -5,8 +5,8 @@
 Media Over QUIC                                                   W. Law
 Internet-Draft                                                    Akamai
 Intended status: Informational                             S. Nandakumar
-Expires: 16 May 2027                                               Cisco
-                                                        12 November 2026
+Expires: 6 June 2027                                               Cisco
+                                                         3 December 2026
 
 
                          MOQT Streaming Format
@@ -49,7 +49,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 16 May 2027.
+   This Internet-Draft will expire on 6 June 2027.
 
 Copyright Notice
 
@@ -2035,14 +2035,21 @@ Table of Contents
 
    This example shows a catalog for a media producer offering VOD (video
    on-demand) non-live content.  The content is LOC packaged, and
-   includes time-aligned audio and video tracks.
+   includes time-aligned audio and video tracks, along with a media
+   timeline track.
 
    {
      "version": "draft-02",
+     "isComplete": true,
      "tracks": [
        {
+         "name": "history",
+         "packaging": "mediatimeline",
+         "isLive": false,
+         "depends": [1]
+       },
+       {
          "name": "video",
-         "namespace": "movies.example.com/assets/boy-meets-girl-season3/episode5",
          "packaging": "loc",
          "isLive": false,
          "trackDuration": 8072340,
@@ -2056,7 +2063,6 @@ Table of Contents
        },
        {
          "name": "audio",
-         "namespace": "movies.example.com/assets/boy-meets-girl-season3/episode5",
          "packaging": "loc",
          "isLive": false,
          "trackDuration": 8072340,
@@ -4252,9 +4258,9 @@ moqt://relay.example.com/moqt#msf:namespace--name&cat=eyJhbGciOiJFZERTQSJ9...
    [MVFTS]    Ugur, D., Gürel, Z., and A. C. Begen, "Subscriber-Side
               Multi-Variant Fast Track Switching for MOQT", Work in
               Progress, Internet-Draft, draft-ugur-moq-fast-switching-
-              00, 13 October 2026,
+              01, 15 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-ugur-moq-
-              fast-switching-00>.
+              fast-switching-01>.
 
    [RFC5905]  Mills, D., Martin, J., Ed., Burbank, J., and W. Kasch,
               "Network Time Protocol Version 4: Protocol and Algorithms
