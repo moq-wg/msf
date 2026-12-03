@@ -1575,7 +1575,7 @@ description.
 
 This example shows a catalog for a media producer offering VOD (video on-demand)
 non-live content. The content is LOC packaged, and includes time-aligned audio
-and video tracks, along with a media timeline track. 
+and video tracks, along with a media timeline track.
 
 
 ~~~json
