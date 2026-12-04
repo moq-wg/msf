@@ -364,9 +364,11 @@ catalog. All subsequent Objects within that Group (i.e Objects IDs >= 1) MUST ho
 a delta update. As soon as an independent update is produced, it MUST be placed at the
 start of a new Group.
 
-Subscribers accessing the catalog MUST use SUBSCRIBE with a Joining FETCH
-(offset = 0) in order to obtain the latest complete catalog along with all subsequent
-catalog objects, including delta updates, that follow.
+Subscribers accessing the catalog MUST use join at the largest Group in order to
+obtain the latest complete catalog along with all subsequent catalog objects,
+including delta updates, that follow. This is achieved by issuing a SUBSCRIBE whose
+Location Filter starts at the Next Object and carries FILL_PARAMETERS with a
+LOCATION_FILTER of Relative Start 1.
 
 A catalog is a JSON {{JSON}} document, comprised of a series of mandatory and
 optional fields. At a minimum, a catalog MUST provide all mandatory fields. Some
