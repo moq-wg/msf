@@ -2197,14 +2197,15 @@ can exist inside a catalog.
 A media timeline track MAY describe content that lies outside the accessibility window
 defined by the Accessible Window Time {{accessiblewindowtime}} track property. Publishers
 of media timeline tracks SHOULD trim their media timeline so as to not describe content
-outside of the availability window. Subscribers of media timeline tracks MUST apply
+outside of the availability window, by omitting such Groups from the media timeline
+index ({{mediatimelineupdating}}). Subscribers of media timeline tracks MUST apply
 any Accessible Window Time constraints before attempting to retrieve content based on
 a media timeline description.
 
 ## Media Timeline track payload {#mediatimelinepayload}
-A media timeline track is a JSON {{JSON}} document. This document MAY be compressed
-using the MSF_COMPRESSION property ({{compression-signaling}}). The document
-supports two formats: an explicit entry format and a template format. A media
+The payload of each media timeline Object is a JSON {{JSON}} document. This document
+MAY be compressed using the MSF_COMPRESSION property ({{compression-signaling}}).
+A media timeline supports two formats: an explicit entry format and a template format. A media
 timeline track MUST NOT use both formats.
 
 The media timeline payload describes when a Group is published within a track. While
@@ -2214,7 +2215,9 @@ group. Additionally, there is no requirement from a media timeline perspective t
 group numbers are sequential or are monotonically increasing.
 
 ### Explicit entry format {#explicitentryformat}
-The explicit format contains an array of records. Each record consists of
+In the explicit format, the payload of each media timeline Object is a JSON Array of
+one or more records. See {{mediatimelineupdating}} for how records are distributed
+across Objects and Groups. Each record consists of
 an array of three required items, whose ordinal position defines their type:
 
 * The first item holds the media presentation timestamp, expressed as a JSON Number.
@@ -2228,9 +2231,10 @@ an array of three required items, whose ordinal position defines their type:
   presentation timestamp, entered the encoder. Wallclock time is defined by {{wallclock}}.
   For VOD assets, or if the wallclock time is not known, the value SHOULD be 0.
 
-The media timeline track is ordered by media time.
+Records are ordered by media time within each Object, and across the Objects and Groups
+of the track.
 
-An example media timeline is shown below:
+An example media timeline Object payload is shown below:
 
 ~~~json
 [
@@ -2257,14 +2261,61 @@ reference of the track that ceased publication. If that track then becomes avail
 as VOD content, a new media timeline track needs to be published to describe the content
 available in that track.
 
-## Media Timeline track updating
-The publisher MUST publish an independent media timeline in the first MOQT Object
-of each MOQT Group of a media timeline track. An independent media timeline object
-MUST contain all media timeline records accumulated and accessible up to that point,
-allowing a subscriber joining at any group boundary to receive the accessible timeline
-history. The publisher MAY publish incremental updates in the second and subsequent
-Objects within each Group. Incremental updates contain only new media timeline records
-since the previous media timeline Object in that Group.
+## Media Timeline track updating {#mediatimelineupdating}
+The records of a media timeline track are divided into pages, and each MOQT Group of
+the track carries exactly one page. A page is a run of consecutive records. The publisher
+chooses the number of records in each page. This number is not signaled and MAY vary
+between pages. Bounding the size of each page allows a subscriber to retrieve only the
+part of the timeline that it needs, rather than the complete history of the track.
+
+Each record MUST be published in exactly one Group. Every record in a Group MUST have a
+media presentation timestamp greater than that of every record in any Group of the same
+track with a lower Group ID.
+
+The first Object (Object ID 0) of each Group carries the first record or records of the
+page. Each subsequent Object in that Group carries only the records added since the
+previous Object in that Group. Every media timeline Object MUST carry at least one record.
+The page held by a Group is the concatenation, in Object ID order, of the records carried
+by all Objects in that Group. When the publisher decides that a page is complete, it
+starts a new Group with the next record. For content that is not live, the publisher MAY
+carry each complete page in a single Object.
+
+The first Object of each Group MUST carry the MSF_MEDIA_TIMELINE_INDEX Object property
+({{mediatimeline-index-property}}). The index lists the Group ID and the first record of
+each accessible Group of the track, up to and including the current Group. A subscriber
+can therefore learn the full extent of the accessible timeline, and the Group holding
+any part of it, from the first Object of the latest Group alone.
+
+Publishers SHOULD omit from the index any Group whose records describe only content
+outside the accessibility window defined by the Accessible Window Time
+{{accessiblewindowtime}} track property.
+
+### Accessing the media timeline {#mediatimelineaccess}
+A subscriber retrieves the media timeline as follows:
+
+1. The subscriber MUST join at the largest Group in order to obtain all Objects of
+   the latest Group along with all subsequent Objects. This is achieved by issuing a
+   SUBSCRIBE whose Location Filter starts at the Next Object and carries
+   FILL_PARAMETERS with a LOCATION_FILTER of Relative Start 1.
+2. The subscriber reads the MSF_MEDIA_TIMELINE_INDEX property of the first Object of
+   that Group. The first index entry and the most recent record received together
+   describe the extent of the accessible timeline. A subscriber can use this extent, for
+   example to build a seek bar, without retrieving any earlier Group.
+3. To locate content that precedes the first record of the latest Group, the subscriber
+   selects the index entry with the greatest media presentation timestamp that is less
+   than or equal to the target media time, and uses FETCH to retrieve all Objects of the
+   Group identified by that entry. The subscriber then searches the records of that Group.
+   A target expressed in wallclock time is handled in the same way, using the wallclock
+   time of each index entry.
+
+Group IDs listed in the index need not be contiguous. A subscriber MUST NOT infer the
+Group ID that holds a record from any value other than the index. As each new Group of
+the media timeline track begins, the subscriber receives an updated index with its first
+Object.
+
+A subscriber MAY retain records from Groups it has previously retrieved, and MAY discard
+them in order to bound its memory use, since any Group listed in the index can be
+retrieved again with FETCH.
 
 ## Media Timeline Template {#mediatimelinetemplate}
 When the relationship between media time, MOQT Location and wallclock time follows
@@ -3146,6 +3197,41 @@ in each Group. Tracks which choose to transmit initialization data using this Ob
 MUST include an initRef {{initref}} field referencing an Initialization Data List {{initdatalist}}
 entry with a type of 'object-property'.
 
+## Media Timeline Track properties
+
+### MSF_MEDIA_TIMELINE_INDEX Object property {#mediatimeline-index-property}
+
+Object Property type: 0x7C
+
+The MSF_MEDIA_TIMELINE_INDEX Object property carries the index of a media timeline
+track ({{mediatimelineupdating}}). Publishers MUST include this property on the first
+Object (Object ID 0) of each Group of a media timeline track that uses the explicit
+entry format ({{explicitentryformat}}). Publishers MUST NOT include it on any other
+Object.
+
+The value of the property is a UTF-8 {{UTF8}} encoded JSON {{JSON}} Array of index
+entries, ordered by media time. Each index entry is a JSON Array of two items:
+
+* The Group ID of a Group of the media timeline track, expressed as a JSON Number.
+* The first record of that Group, in the format defined in {{explicitentryformat}}.
+
+The index MUST contain an entry for each accessible Group of the track that precedes
+the current Group, where the current Group is the Group whose first Object carries the
+property. The index MUST also contain an entry for the current Group, and that entry
+MUST be the last entry.
+
+An example index value is shown below. In this example, each page holds 1000 records
+describing 2002 ms Groups of the referenced media tracks, and the property is carried
+by the first Object of Group 2 of the media timeline track:
+
+~~~json
+[
+  [0, [0, [0,0], 1759924158381]],
+  [1, [2002000, [1000,0], 1759926160381]],
+  [2, [4004000, [2000,0], 1759928162381]]
+]
+~~~
+
 ## Event Timeline Track properties
 
 ### MSF_EVENT_TIMELINE_HEADER Track property {#eventtimeline-header-track-property}
@@ -3306,11 +3392,16 @@ to cause a subscriber to consume excessive resources:
   will apply before requiring a new independent catalog.
 * A catalog may reference other catalogs. Subscribers MUST detect reference
   cycles and SHOULD bound the depth of catalog references they will follow.
-* Independent media timeline objects ({{mediatimelinetrack}}) and event timeline
-  objects ({{eventtimelinetrack}}) contain the accumulated history of the track
-  and can grow without limit over long broadcasts. Publishers SHOULD trim
-  timelines to the accessible window, and subscribers SHOULD bound the size of
-  timeline objects they will retain.
+* Independent event timeline objects ({{eventtimelinetrack}}) contain the
+  accumulated history of the track and can grow without limit over long
+  broadcasts. Publishers SHOULD trim event timelines to the accessible window, and
+  subscribers SHOULD bound the size of event timeline objects they will retain.
+* The number of records in each media timeline Group ({{mediatimelineupdating}})
+  is chosen by the publisher, and the MSF_MEDIA_TIMELINE_INDEX property
+  ({{mediatimeline-index-property}}) gains one entry per Group over the life of
+  the track. Publishers SHOULD trim the index to the accessible window. Subscribers
+  SHOULD bound the number of records per Group and the number of index entries
+  they are willing to process.
 
 ## Timing information
 
@@ -3337,7 +3428,7 @@ This document requests IANA to create a new registry group titled
 Timeline Types" registry ({{iana-event-timeline-types}}) and the "MSF
 Compression Algorithms" registry ({{iana-compression-algorithms}})
 defined below. It also registers one entry in the existing "MOQT URI
-Fragment Types" registry and documents two Property Type values that
+Fragment Types" registry and documents three Property Type values that
 require no IANA action.
 
 ## "MOQT URI Fragment Types" registry
@@ -3409,8 +3500,9 @@ these Property Type values; they are defined directly by this
 specification and require no coordination with IANA.
 
 The MSF_EVENT_TIMELINE_HEADER Track property ({{eventtimeline-header-track-property}})
-uses Property Type value 0x7B, which falls within the same range and likewise
-requires no IANA action.
+uses Property Type value 0x7B, and the MSF_MEDIA_TIMELINE_INDEX Object property
+({{mediatimeline-index-property}}) uses Property Type value 0x7C. Both fall within the
+same range and likewise require no IANA action.
 Implementers should note the caveat in {{MOQT, Section 8.4}}
 regarding this range: because application-specific codepoints are not
 coordinated across independently developed extensions, an endpoint
@@ -3442,6 +3534,22 @@ The initial contents of this registry are:
 
 RFC Editor's Note: Please remove this section prior to publication of
 a final version of this document.
+
+## Changes since draft-ietf-moq-msf-02 {#changes-since-02}
+
+### Media timeline {#changes-02-mediatimeline}
+
+* Media timeline records are now divided into pages, with one page per MOQT Group
+  ({{mediatimelineupdating}}). The first Object of a Group no longer repeats the full
+  history of the track. The publisher chooses the number of records per page, which is
+  not signaled and may vary between pages.
+* Added the MSF_MEDIA_TIMELINE_INDEX Object property (0x7C)
+  ({{mediatimeline-index-property}}). It is carried on the first Object of each Group
+  and lists the Group ID and first record of every accessible Group, including the
+  current one.
+* Added a subscriber procedure for retrieving the timeline: join at the largest Group
+  to obtain the latest Group, and FETCH of earlier Groups located through the index
+  ({{mediatimelineaccess}}).
 
 ## Changes since draft-ietf-moq-msf-01 {#changes-since-01}
 
