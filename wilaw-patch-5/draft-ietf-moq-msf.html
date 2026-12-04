@@ -18,13 +18,13 @@
 <!-- Generator version information:
   xml2rfc 3.35.0
     Python 3.14.10
-    ConfigArgParse 1.9.0
+    ConfigArgParse 1.10.1
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
     lxml 6.1.1
     natsort 8.4.0
-    platformdirs 4.14.3
+    platformdirs 4.14.7
     pycountry 24.6.1
     PyYAML 6.0.3
     requests 2.33.1
@@ -1044,11 +1044,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">MOQT Streaming Format</td>
-<td class="right">November 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Law &amp; Nandakumar</td>
-<td class="center">Expires 13 May 2027</td>
+<td class="center">Expires 7 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1061,12 +1061,12 @@ svg {
 <dd class="internet-draft">draft-ietf-moq-msf-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-11-09" class="published">9 November 2026</time>
+<time datetime="2026-12-04" class="published">4 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-05-13">13 May 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-07">7 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1120,7 +1120,7 @@ svg {
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 13 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 7 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1662,7 +1662,31 @@ svg {
             <p id="section-toc.1-1.13.1"><a href="#section-13" class="auto internal xref">13</a>. <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.1">
-                <p id="section-toc.1-1.13.2.1.1"><a href="#section-13.1" class="auto internal xref">13.1</a>.  <a href="#name-track-naming" class="internal xref">Track naming</a></p>
+                <p id="section-toc.1-1.13.2.1.1"><a href="#section-13.1" class="auto internal xref">13.1</a>.  <a href="#name-catalog-integrity-and-authe" class="internal xref">Catalog integrity and authenticity</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.2">
+                <p id="section-toc.1-1.13.2.2.1"><a href="#section-13.2" class="auto internal xref">13.2</a>.  <a href="#name-key-material-in-the-catalog" class="internal xref">Key material in the catalog</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.3">
+                <p id="section-toc.1-1.13.2.3.1"><a href="#section-13.3" class="auto internal xref">13.3</a>.  <a href="#name-metadata-exposure" class="internal xref">Metadata exposure</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.4">
+                <p id="section-toc.1-1.13.2.4.1"><a href="#section-13.4" class="auto internal xref">13.4</a>.  <a href="#name-authorization-tokens" class="internal xref">Authorization tokens</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.5">
+                <p id="section-toc.1-1.13.2.5.1"><a href="#section-13.5" class="auto internal xref">13.5</a>.  <a href="#name-variable-substitution-2" class="internal xref">Variable substitution</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.6">
+                <p id="section-toc.1-1.13.2.6.1"><a href="#section-13.6" class="auto internal xref">13.6</a>.  <a href="#name-publish-tracks-and-connecti" class="internal xref">Publish tracks and connection URIs</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.7">
+                <p id="section-toc.1-1.13.2.7.1"><a href="#section-13.7" class="auto internal xref">13.7</a>.  <a href="#name-resource-exhaustion" class="internal xref">Resource exhaustion</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.8">
+                <p id="section-toc.1-1.13.2.8.1"><a href="#section-13.8" class="auto internal xref">13.8</a>.  <a href="#name-timing-information" class="internal xref">Timing information</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.9">
+                <p id="section-toc.1-1.13.2.9.1"><a href="#section-13.9" class="auto internal xref">13.9</a>.  <a href="#name-track-naming" class="internal xref">Track naming</a></p>
 </li>
             </ul>
 </li>
@@ -1700,13 +1724,47 @@ svg {
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16">
-            <p id="section-toc.1-1.16.1"><a href="#appendix-A" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+            <p id="section-toc.1-1.16.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-change-log" class="internal xref">Change Log</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1">
+                <p id="section-toc.1-1.16.2.1.1"><a href="#appendix-A.1" class="auto internal xref">A.1</a>.  <a href="#name-changes-since-draft-ietf-mo" class="internal xref">Changes since draft-ietf-moq-msf-01</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1.2.1">
+                    <p id="section-toc.1-1.16.2.1.2.1.1"><a href="#appendix-A.1.1" class="auto internal xref">A.1.1</a>.  <a href="#name-editorial-and-structural" class="internal xref">Editorial and structural</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1.2.2">
+                    <p id="section-toc.1-1.16.2.1.2.2.1"><a href="#appendix-A.1.2" class="auto internal xref">A.1.2</a>.  <a href="#name-media-packaging-and-transmi" class="internal xref">Media packaging and transmission</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1.2.3">
+                    <p id="section-toc.1-1.16.2.1.2.3.1"><a href="#appendix-A.1.3" class="auto internal xref">A.1.3</a>.  <a href="#name-catalog-2" class="internal xref">Catalog</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1.2.4">
+                    <p id="section-toc.1-1.16.2.1.2.4.1"><a href="#appendix-A.1.4" class="auto internal xref">A.1.4</a>.  <a href="#name-media-timeline" class="internal xref">Media timeline</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1.2.5">
+                    <p id="section-toc.1-1.16.2.1.2.5.1"><a href="#appendix-A.1.5" class="auto internal xref">A.1.5</a>.  <a href="#name-event-timeline" class="internal xref">Event timeline</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1.2.6">
+                    <p id="section-toc.1-1.16.2.1.2.6.1"><a href="#appendix-A.1.6" class="auto internal xref">A.1.6</a>.  <a href="#name-log-and-metrics-tracks" class="internal xref">Log and metrics tracks</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1.2.7">
+                    <p id="section-toc.1-1.16.2.1.2.7.1"><a href="#appendix-A.1.7" class="auto internal xref">A.1.7</a>.  <a href="#name-workflow-2" class="internal xref">Workflow</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1.2.8">
+                    <p id="section-toc.1-1.16.2.1.2.8.1"><a href="#appendix-A.1.8" class="auto internal xref">A.1.8</a>.  <a href="#name-msf-properties-and-iana" class="internal xref">MSF properties and IANA</a></p>
+</li>
+                </ul>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.17">
-            <p id="section-toc.1-1.17.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-contributors" class="internal xref">Contributors</a></p>
+            <p id="section-toc.1-1.17.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.18">
-            <p id="section-toc.1-1.18.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
+            <p id="section-toc.1-1.18.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-contributors" class="internal xref">Contributors</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.19">
+            <p id="section-toc.1-1.19.1"><a href="#appendix-D" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
 </li>
         </ul>
 </nav>
@@ -1717,17 +1775,59 @@ svg {
       <h2 id="name-introduction">
 <a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
       </h2>
-<p id="section-1-1">MOQT Streaming Format (MSF) is a media format designed to deliver LOC <span>[<a href="#LOC" class="cite xref">LOC</a>]</span>
-compliant media content over Media Over QUIC Transport (MOQT) <span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span>.
-MSF works by fragmenting the bitstream into objects that can be independently
-transmitted. MSF leverages a catalog format to describe the output of the
-original publisher. MSF specifies how content should be packaged and signaled,
-defines how the catalog communicates the content, specifies prioritization
-strategies for real-time and workflows for beginning and terminating broadcasts.
-MSF also details how end-subscribers may perform adaptive bitrate switching.
-MSF is targeted at real-time and interactive levels of live latency, as well as
-VOD content.<a href="#section-1-1" class="pilcrow">¶</a></p>
-<p id="section-1-2">This document describes version 1 of the streaming format.<a href="#section-1-2" class="pilcrow">¶</a></p>
+<p id="section-1-1">Media over QUIC Transport (MOQT) <span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span> is a publish/subscribe protocol that
+delivers media and other data as named Tracks, each composed of Groups and
+Objects, through a network of relays. MOQT deliberately leaves the meaning of
+Track payloads, the naming of Tracks and the relationships between Tracks to
+the applications built on top of it. Independently developed publishers,
+relays and players can only interoperate if they agree on these details.<a href="#section-1-1" class="pilcrow">¶</a></p>
+<p id="section-1-2">The MOQT Streaming Format (MSF) defines that agreement for the delivery of
+audio, video and associated timed data. MSF specifies:<a href="#section-1-2" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-1-3.1">
+          <p id="section-1-3.1.1">how media is packaged into MOQT Objects and Groups, using Low Overhead
+Container (LOC) <span>[<a href="#LOC" class="cite xref">LOC</a>]</span> payloads (<a href="#mediapackaging" class="auto internal xref">Section 4</a>);<a href="#section-1-3.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-1-3.2">
+          <p id="section-1-3.2.1">a catalog, carried in its own MOQT Track, that describes the tracks produced
+by an original publisher, their properties and their relationships, and that
+can be updated incrementally as the broadcast evolves (<a href="#catalog" class="auto internal xref">Section 5</a>);<a href="#section-1-3.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-1-3.3">
+          <p id="section-1-3.3.1">media timeline and event timeline tracks, which relate MOQT Locations to
+media time and wallclock time and synchronize ancillary data with the media
+(<a href="#mediatimelinetrack" class="auto internal xref">Section 7</a>, <a href="#eventtimelinetrack" class="auto internal xref">Section 8</a>);<a href="#section-1-3.3.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-1-3.4">
+          <p id="section-1-3.4.1">how subscribers switch between alternate tracks with consistent group durations,
+for adaptive bitrate playback (<a href="#altgroup" class="auto internal xref">Section 5.2.13</a>), as well as across tracks with variable
+group durations (<a href="#mvfts" class="auto internal xref">Section 6.3</a>);<a href="#section-1-3.4.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-1-3.5">
+          <p id="section-1-3.5.1">how content protection (<a href="#contentprotection" class="auto internal xref">Section 4.4</a>) and token-based authorization
+(<a href="#authorization" class="auto internal xref">Section 11.5</a>) are signalled.<a href="#section-1-3.5.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-1-3.6">
+          <p id="section-1-3.6.1">how to initiate subscribers to publish tracks, such as might be used to report logs
+and metrics to an analytics system (<a href="#logtrack" class="auto internal xref">Section 9</a>, <a href="#metricstrack" class="auto internal xref">Section 10</a>);<a href="#section-1-3.6.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-1-3.7">
+          <p id="section-1-3.7.1">a URL format for addressing MSF content, and procedures for starting and
+ending a broadcast.<a href="#section-1-3.7.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+<p id="section-1-4">MSF supports live content across a range of latency targets, from real-time
+and interactive through to standard broadcast latency, as well as
+video-on-demand (VOD) content. An event timeline track is defined, as an
+option for carrying additional data types, such as timed-text captions and
+ad-insertion signaling. Companion specifications (<a href="#wellknowneventtypes" class="auto internal xref">Section 8.5</a>) may
+also define custom packaging formats.<a href="#section-1-4" class="pilcrow">¶</a></p>
+<p id="section-1-5">MSF semantics are interpreted only by original publishers and end
+subscribers. Relays do not need to understand MSF: they forward and cache MSF
+Tracks, including the catalog, as they would any other MOQT Track.<a href="#section-1-5" class="pilcrow">¶</a></p>
+<p id="section-1-6">This document describes version 1 of MSF. While this document is an
+Internet-Draft, the version is signaled in the catalog as described in
+<a href="#msfversion" class="auto internal xref">Section 5.1.1</a>.<a href="#section-1-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="conventions-and-definitions">
@@ -2085,9 +2185,11 @@ Object ID 0) in any Group in a catalog track <span class="bcp14">MUST</span> hol
 catalog. All subsequent Objects within that Group (i.e Objects IDs &gt;= 1) <span class="bcp14">MUST</span> hold
 a delta update. As soon as an independent update is produced, it <span class="bcp14">MUST</span> be placed at the
 start of a new Group.<a href="#section-5-7" class="pilcrow">¶</a></p>
-<p id="section-5-8">Subscribers accessing the catalog <span class="bcp14">MUST</span> use SUBSCRIBE with a Joining FETCH
-(offset = 0) in order to obtain the latest complete catalog along with all subsequent
-catalog objects, including delta updates, that follow.<a href="#section-5-8" class="pilcrow">¶</a></p>
+<p id="section-5-8">Subscribers accessing the catalog <span class="bcp14">MUST</span> use join at the largest Group in order to
+obtain the latest complete catalog along with all subsequent catalog objects,
+including delta updates, that follow. This is achieved by issuing a SUBSCRIBE whose
+Location Filter starts at the Next Object and carries FILL_PARAMETERS with a
+LOCATION_FILTER of Relative Start 1.<a href="#section-5-8" class="pilcrow">¶</a></p>
 <p id="section-5-9">A catalog is a JSON <span>[<a href="#JSON" class="cite xref">JSON</a>]</span> document, comprised of a series of mandatory and
 optional fields. At a minimum, a catalog <span class="bcp14">MUST</span> provide all mandatory fields. Some
 fields are conditional depending on the type of content carried. A producer <span class="bcp14">MAY</span> add
@@ -4158,7 +4260,8 @@ and video tracks.<a href="#section-5.6.7-1" class="pilcrow">¶</a></p>
 <a href="#section-5.6.8" class="section-number selfRef">5.6.8. </a><a href="#name-encrypted-audio-video-track" class="section-name selfRef">Encrypted Audio/Video Tracks</a>
           </h4>
 <p id="section-5.6.8-1">This example shows a catalog for encrypted LOC-packaged audio and video
-tracks using MoQ Secure Objects with AES-128-GCM.<a href="#section-5.6.8-1" class="pilcrow">¶</a></p>
+tracks using MoQ Secure Objects with AES-128-GCM.  This catalog is
+encrypted end-to-end and its content cannot be read by relays.<a href="#section-5.6.8-1" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-5.6.8-2">
 <pre>
 {
@@ -4466,11 +4569,7 @@ live broadcast containing a video and an audio track.<a href="#section-5.6.13-1"
 <p id="section-5.6.14-1">This example shows a catalog using variable substitution to enable
 personalized advertising and reporting while maintaining cacheability.
 Given a catalog request URI of:<a href="#section-5.6.14-1" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="section-5.6.14-2">
-<pre>
-moqt://sports.example.com/catalog?a=1#msf:namespace--catalog&amp;token=1234&amp;id=bob&amp;event=xyz
-</pre><a href="#section-5.6.14-2" class="pilcrow">¶</a>
-</div>
+<p id="section-5.6.14-2">moqt://sports.example.com/catalog?a=1#msf:namespace--catalog&amp;token=1234&amp;id=c3e5s7w&amp;event=xyz<a href="#section-5.6.14-2" class="pilcrow">¶</a></p>
 <p id="section-5.6.14-3">The fragment parameters (<code>token</code>, <code>id</code>, <code>event</code>) are available for variable
 substitution. The following catalog template:<a href="#section-5.6.14-3" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-5.6.14-4">
@@ -4519,7 +4618,7 @@ substitution. The following catalog template:<a href="#section-5.6.14-3" class="
       "renderGroup": 1
     },
     {
-      "name": "tracking-bob",
+      "name": "tracking-c3e5s7w",
       "namespace": "advertising-decisions/live-sports/xyz",
       "packaging": "eventtimeline",
       "isLive": true,
@@ -4985,9 +5084,9 @@ wallclock[n] = startWallclock + (n * deltaWallclock)
 [0, 2002, [0, 0], [1, 0], 1759924158381, 2002]
 </pre><a href="#section-7.4.1-7" class="pilcrow">¶</a>
 </div>
-<p id="section-7.4.1-8">This template indicates that the first entry has media time 0ms, '[0,0]',
+<p id="section-7.4.1-8">This template indicates that the first entry has media time 0ms, location <code>[0,0]</code>,
 and wallclock time 1759924158381. Each subsequent entry increments media time by
-2002ms, '[1,0]' (next group, same object), and wallclock by 2002ms.<a href="#section-7.4.1-8" class="pilcrow">¶</a></p>
+2002ms, location by <code>[1,0]</code> (next group, same object), and wallclock by 2002ms.<a href="#section-7.4.1-8" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="template-immutability">
@@ -5688,7 +5787,12 @@ track object<a href="#section-11.1.2-4" class="pilcrow">¶</a></p>
 </pre><a href="#section-11.1.2-5" class="pilcrow">¶</a>
 </div>
 <p id="section-11.1.2-6">is rendered as <code>customer-livestream-123--catalog</code>, and a track named <code>"café"</code>
-in the same namespace is rendered as <code>customer-livestream-123--caf.c3.a9</code>.<a href="#section-11.1.2-6" class="pilcrow">¶</a></p>
+in the same namespace is rendered as <code>customer-livestream-123--caf.c3.a9</code>. This difference
+between the catalog namespace form and the URL namespace form is intentional: the catalog
+uses slash-separated namespace fields, whereas URLs use the MOQT namespace-name
+serialization described above, with hyphen separators and period-based byte escaping.<a href="#section-11.1.2-6" class="pilcrow">¶</a></p>
+<p id="section-11.1.2-7">Publishers wanting easily readable URLs <span class="bcp14">SHOULD</span> use [A-Za-z0-9_] in namespace fields and
+track names, since those characters need no escaping.<a href="#section-11.1.2-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="example-msf-urls">
@@ -6257,24 +6361,221 @@ message (publisher-initiated flow) or SUBSCRIBE_OK message or FETCH_OK (subscrib
 </div>
 </section>
 </div>
-<div id="security-considerations">
+<div id="security">
 <section id="section-13">
       <h2 id="name-security-considerations">
 <a href="#section-13" class="section-number selfRef">13. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
       </h2>
-<p id="section-13-1">TODO<a href="#section-13-1" class="pilcrow">¶</a></p>
-<div id="track-naming">
+<p id="section-13-1">MSF inherits the security properties of <span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span> and of the underlying QUIC or
+WebTransport session, which provide confidentiality and integrity on each hop
+between endpoints and relays. MSF does not, by itself, provide end-to-end
+integrity or confidentiality between the original publisher and the final
+subscriber. Relays are in a position to read, cache, drop, delay or alter any
+content that is not protected end-to-end, including catalogs, timeline tracks
+and unencrypted media. The considerations below describe the additional risks
+introduced by the features defined in this document.<a href="#section-13-1" class="pilcrow">¶</a></p>
+<div id="catalog-integrity-and-authenticity">
 <section id="section-13.1">
-        <h3 id="name-track-naming">
-<a href="#section-13.1" class="section-number selfRef">13.1. </a><a href="#name-track-naming" class="section-name selfRef">Track naming</a>
+        <h3 id="name-catalog-integrity-and-authe">
+<a href="#section-13.1" class="section-number selfRef">13.1. </a><a href="#name-catalog-integrity-and-authe" class="section-name selfRef">Catalog integrity and authenticity</a>
         </h3>
-<p id="section-13.1-1">Track names and namespaces are compared as raw bytes (<a href="#namemapping" class="auto internal xref">Section 11.2</a>). Because
+<p id="section-13.1-1">The catalog (<a href="#catalog" class="auto internal xref">Section 5</a>) controls how a subscriber locates, selects, decodes,
+decrypts and authorizes access to content. An attacker able to modify a catalog
+in transit or in a relay cache could, for example, substitute track names or
+namespaces, alter codec or initialization data, remove or alter authorization
+and encryption fields, or insert publish tracks and connection URIs that direct
+the subscriber to an endpoint of the attacker's choosing.<a href="#section-13.1-1" class="pilcrow">¶</a></p>
+<p id="section-13.1-2">MSF does not define a catalog signature mechanism. Where relays are not fully
+trusted, publishers <span class="bcp14">SHOULD</span> protect catalog objects end-to-end, for example by
+using <span>[<a href="#SecureObjects" class="cite xref">SecureObjects</a>]</span> on the catalog track, and subscribers <span class="bcp14">SHOULD</span> reject
+catalog objects that fail authentication. Subscribers <span class="bcp14">SHOULD</span> treat every catalog
+field as untrusted input and validate it against the constraints in this
+document before acting on it. A catalog that violates those constraints, such as
+a delta update that fails to apply (<a href="#deltaupdates" class="auto internal xref">Section 5.3</a>) or a name that cannot be
+mapped (<a href="#namemapping" class="auto internal xref">Section 11.2</a>), <span class="bcp14">MUST</span> be treated as invalid.<a href="#section-13.1-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="key-material-in-the-catalog">
+<section id="section-13.2">
+        <h3 id="name-key-material-in-the-catalog">
+<a href="#section-13.2" class="section-number selfRef">13.2. </a><a href="#name-key-material-in-the-catalog" class="section-name selfRef">Key material in the catalog</a>
+        </h3>
+<p id="section-13.2-1">The trackBaseKey field (<a href="#trackbasekey" class="auto internal xref">Section 5.2.41</a>) carries raw key material from which
+content encryption keys are derived. Any party that can read a catalog
+containing this field can decrypt the corresponding tracks. Because catalogs are
+routinely cached and forwarded by relays, publishing a trackBaseKey in a catalog
+that is not itself encrypted end-to-end defeats the purpose of content
+encryption (<a href="#contentprotection" class="auto internal xref">Section 4.4</a>) with respect to every relay on the path.<a href="#section-13.2-1" class="pilcrow">¶</a></p>
+<p id="section-13.2-2">Publishers <span class="bcp14">MUST NOT</span> include a trackBaseKey in a catalog unless that catalog is
+encrypted end-to-end such that only authorized subscribers can read it, or is
+delivered to subscribers over a channel that relays cannot observe. Deployments
+that require relays to be excluded from access to content keys <span class="bcp14">SHOULD</span> deliver
+key material through the key management system (<span>[<a href="#E2EE-MLS" class="cite xref">E2EE-MLS</a>]</span> or equivalent)
+rather than through the catalog. The keyId field (<a href="#keyid" class="auto internal xref">Section 5.2.40</a>) is not secret, but
+it can reveal information about key rotation and entitlement tiers and <span class="bcp14">SHOULD NOT</span> encode sensitive information.<a href="#section-13.2-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="metadata-exposure">
+<section id="section-13.3">
+        <h3 id="name-metadata-exposure">
+<a href="#section-13.3" class="section-number selfRef">13.3. </a><a href="#name-metadata-exposure" class="section-name selfRef">Metadata exposure</a>
+        </h3>
+<p id="section-13.3-1">When media is encrypted with <span>[<a href="#SecureObjects" class="cite xref">SecureObjects</a>]</span>, Group IDs, Object IDs, object
+sizes, timing, priorities, Track Namespaces and Track Names remain visible to
+relays. These can reveal the content type, bitrate, frame structure, scene
+complexity and, through track and namespace naming, the identity of the
+broadcast or of individual participants. An unencrypted catalog additionally
+exposes codec parameters, labels, languages and the relationships between
+tracks. Publishers concerned about traffic analysis <span class="bcp14">SHOULD</span> avoid placing
+identifying information in Track Namespaces, Track Names and catalog labels, and
+<span class="bcp14">SHOULD</span> encrypt the catalog end-to-end.<a href="#section-13.3-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="authorization-tokens">
+<section id="section-13.4">
+        <h3 id="name-authorization-tokens">
+<a href="#section-13.4" class="section-number selfRef">13.4. </a><a href="#name-authorization-tokens" class="section-name selfRef">Authorization tokens</a>
+        </h3>
+<p id="section-13.4-1">Authorization tokens (<a href="#authorization" class="auto internal xref">Section 11.5</a>) may appear in the authInfo catalog field,
+in URI fragment parameters (<a href="#reservedfragmentparameters" class="auto internal xref">Section 11.1.1</a>, <a href="#tokendelivery" class="auto internal xref">Section 5.2.43</a>) and
+in MOQT control messages (<a href="#presentingauthorization" class="auto internal xref">Section 11.5.3</a>). Each location carries
+distinct risks:<a href="#section-13.4-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-13.4-2.1">
+            <p id="section-13.4-2.1.1">Tokens written directly into a catalog are visible to every relay that
+caches the catalog and to every subscriber that receives it. Such tokens are
+effectively shared bearer credentials. Publishers <span class="bcp14">SHOULD NOT</span> place
+per-subscriber credentials directly in a cacheable catalog; per-subscriber
+tokens <span class="bcp14">SHOULD</span> instead be supplied through variable substitution or out-of-band
+provisioning. Any token placed in a catalog <span class="bcp14">SHOULD</span> be narrowly scoped and
+short-lived.<a href="#section-13.4-2.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-13.4-2.2">
+            <p id="section-13.4-2.2.1">URI fragments are not sent to the server during connection establishment,
+but they are commonly retained in browser history, application logs,
+bookmarks and shared links. Tokens supplied in fragments <span class="bcp14">SHOULD</span> be short-lived
+and scoped to the specific content they authorize.<a href="#section-13.4-2.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-13.4-2.3">
+            <p id="section-13.4-2.3.1">Tokens presented in MOQT control messages are visible to the relay that
+terminates the session. Relays are therefore trusted with the tokens they
+receive. MOQT ({MOQT, section 15.3}} details specific security requirements
+for relays in this regard.<a href="#section-13.4-2.3.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="section-13.4-3">Bearer tokens are susceptible to replay by any party that obtains them. The
+replay protections, binding mechanisms and validation rules of the selected
+authorization scheme (<span>[<a href="#C4M" class="cite xref">C4M</a>]</span>, <span>[<a href="#PrivacyPassAuth" class="cite xref">PrivacyPassAuth</a>]</span>) apply.<a href="#section-13.4-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="variable-substitution">
+<section id="section-13.5">
+        <h3 id="name-variable-substitution-2">
+<a href="#section-13.5" class="section-number selfRef">13.5. </a><a href="#name-variable-substitution-2" class="section-name selfRef">Variable substitution</a>
+        </h3>
+<p id="section-13.5-1">Variable substitution (<a href="#variablesubstitution" class="auto internal xref">Section 5.4</a>) inserts values taken from the
+URI fragment into catalog fields. The restricted character set for variable
+values limits structural injection into the catalog, but substituted values
+remain attacker-controlled whenever the URI was crafted or modified by a third
+party. A malicious link could, for example, cause a subscriber to subscribe to a
+different Track Namespace, present a token to an unintended track, or publish
+logs and metrics under an identifier of the attacker's choosing.<a href="#section-13.5-1" class="pilcrow">¶</a></p>
+<p id="section-13.5-2">Subscribers <span class="bcp14">MUST</span> validate the catalog after substitution, including applying
+the rules of <a href="#namemapping" class="auto internal xref">Section 11.2</a> to any substituted name or namespace. Subscribers
+<span class="bcp14">SHOULD NOT</span> apply variable substitution to fields that determine a network
+endpoint, such as Connection URI (<a href="#connectionuri" class="auto internal xref">Section 5.2.37</a>), unless the application
+explicitly trusts the source of the URI.<a href="#section-13.5-2" class="pilcrow">¶</a></p>
+<p id="section-13.5-3">Personalization values, such as viewer identifiers, become visible to relays
+when they are substituted into Track Namespaces or Track Names, since those
+names are carried in MOQT control messages. Applications <span class="bcp14">SHOULD</span> use opaque,
+non-identifying values for this purpose.<a href="#section-13.5-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="publish-tracks-and-connection-uris">
+<section id="section-13.6">
+        <h3 id="name-publish-tracks-and-connecti">
+<a href="#section-13.6" class="section-number selfRef">13.6. </a><a href="#name-publish-tracks-and-connecti" class="section-name selfRef">Publish tracks and connection URIs</a>
+        </h3>
+<p id="section-13.6-1">Publish tracks (<a href="#publishtracks" class="auto internal xref">Section 5.1.5</a>) and the Connection URI field
+(<a href="#connectionuri" class="auto internal xref">Section 5.2.37</a>) allow a catalog to instruct a subscriber to open new
+connections and to upload data. A malicious or tampered catalog could use these
+to direct subscribers to connect to arbitrary hosts, to generate unwanted load
+against a third party, or to exfiltrate client-side data.<a href="#section-13.6-1" class="pilcrow">¶</a></p>
+<p id="section-13.6-2">Subscribers <span class="bcp14">SHOULD</span> only publish to endpoints permitted by local application
+policy, for example endpoints within the same administrative domain as the
+catalog source, and <span class="bcp14">SHOULD</span> ignore publish tracks that do not satisfy that
+policy. Subscribers <span class="bcp14">SHOULD</span> rate-limit the data they publish on log
+(<a href="#logtrack" class="auto internal xref">Section 9</a>) and metrics (<a href="#metricstrack" class="auto internal xref">Section 10</a>) tracks.<a href="#section-13.6-2" class="pilcrow">¶</a></p>
+<p id="section-13.6-3">Log and metrics data may contain identifiers, network information, device
+characteristics and viewing behavior. Applications <span class="bcp14">SHOULD</span> collect only the data
+necessary for their purpose, <span class="bcp14">SHOULD</span> obtain any user consent required by
+applicable policy, and <span class="bcp14">SHOULD</span> avoid including direct personal identifiers in
+Track Namespaces, Track Names or payloads.<a href="#section-13.6-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="resource-exhaustion">
+<section id="section-13.7">
+        <h3 id="name-resource-exhaustion">
+<a href="#section-13.7" class="section-number selfRef">13.7. </a><a href="#name-resource-exhaustion" class="section-name selfRef">Resource exhaustion</a>
+        </h3>
+<p id="section-13.7-1">Several MSF mechanisms allow a publisher, or an attacker able to modify content,
+to cause a subscriber to consume excessive resources:<a href="#section-13.7-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-13.7-2.1">
+            <p id="section-13.7-2.1.1">Compressed payloads (<a href="#compression-signaling" class="auto internal xref">Section 12.1</a>) may expand to a size far
+larger than the transmitted object. Subscribers <span class="bcp14">MUST</span> enforce an upper bound on
+the decompressed size of any catalog, media timeline or event timeline object
+and <span class="bcp14">SHOULD</span> abort decompression when that bound is exceeded.<a href="#section-13.7-2.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-13.7-2.2">
+            <p id="section-13.7-2.2.1">Catalogs, media timelines and event timelines are JSON documents that can be
+arbitrarily large or deeply nested. Subscribers <span class="bcp14">SHOULD</span> bound the document size,
+nesting depth, number of tracks and number of timeline records they are
+willing to process.<a href="#section-13.7-2.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-13.7-2.3">
+            <p id="section-13.7-2.3.1">Long chains of delta updates (<a href="#deltaupdates" class="auto internal xref">Section 5.3</a>) increase processing cost for
+joining subscribers. Subscribers <span class="bcp14">MAY</span> bound the number of delta updates they
+will apply before requiring a new independent catalog.<a href="#section-13.7-2.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-13.7-2.4">
+            <p id="section-13.7-2.4.1">A catalog may reference other catalogs. Subscribers <span class="bcp14">MUST</span> detect reference
+cycles and <span class="bcp14">SHOULD</span> bound the depth of catalog references they will follow.<a href="#section-13.7-2.4.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-13.7-2.5">
+            <p id="section-13.7-2.5.1">Independent media timeline objects (<a href="#mediatimelinetrack" class="auto internal xref">Section 7</a>) and event timeline
+objects (<a href="#eventtimelinetrack" class="auto internal xref">Section 8</a>) contain the accumulated history of the track
+and can grow without limit over long broadcasts. Publishers <span class="bcp14">SHOULD</span> trim
+timelines to the accessible window, and subscribers <span class="bcp14">SHOULD</span> bound the size of
+timeline objects they will retain.<a href="#section-13.7-2.5.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+</section>
+</div>
+<div id="timing-information">
+<section id="section-13.8">
+        <h3 id="name-timing-information">
+<a href="#section-13.8" class="section-number selfRef">13.8. </a><a href="#name-timing-information" class="section-name selfRef">Timing information</a>
+        </h3>
+<p id="section-13.8-1">Target latency, buffer and wallclock values (<a href="#wallclock" class="auto internal xref">Section 11.6</a>) influence when
+subscribers render content. Manipulated values, or clocks that are not
+synchronized to UTC, can cause excessive buffering, playback stalls or loss of
+synchronization between subscribers. Subscribers <span class="bcp14">SHOULD</span> apply sanity bounds to
+these values and <span class="bcp14">SHOULD NOT</span> rely on them for any security decision.<a href="#section-13.8-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="track-naming">
+<section id="section-13.9">
+        <h3 id="name-track-naming">
+<a href="#section-13.9" class="section-number selfRef">13.9. </a><a href="#name-track-naming" class="section-name selfRef">Track naming</a>
+        </h3>
+<p id="section-13.9-1">Track names and namespaces are compared as raw bytes (<a href="#namemapping" class="auto internal xref">Section 11.2</a>). Because
 no Unicode normalization or case folding is applied, visually confusable names
 (for example, names differing only in composed versus decomposed accents, or in
 characters from different scripts that render identically) are distinct tracks.
 Catalog producers <span class="bcp14">SHOULD</span> avoid emitting distinct tracks whose names are
 confusable to a human reader, and applications that display track names to
-users <span class="bcp14">SHOULD NOT</span> rely on visual inspection to establish identity.<a href="#section-13.1-1" class="pilcrow">¶</a></p>
+users <span class="bcp14">SHOULD NOT</span> rely on visual inspection to establish identity.<a href="#section-13.9-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -6575,7 +6876,7 @@ registered.<a href="#section-14.4-2" class="pilcrow">¶</a></p>
 <dd class="break"></dd>
 <dt id="MVFTS">[MVFTS]</dt>
         <dd>
-<span class="refAuthor">Ugur, D.</span>, <span class="refAuthor">Gürel, Z.</span>, and <span class="refAuthor">A. C. Begen</span>, <span class="refTitle">"Subscriber-Side Multi-Variant Fast Track Switching for MOQT"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ugur-moq-fast-switching-00</span>, <time datetime="2026-10-13" class="refDate">13 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ugur-moq-fast-switching-00">https://datatracker.ietf.org/doc/html/draft-ugur-moq-fast-switching-00</a>&gt;</span>. </dd>
+<span class="refAuthor">Ugur, D.</span>, <span class="refAuthor">Gürel, Z.</span>, and <span class="refAuthor">A. C. Begen</span>, <span class="refTitle">"Subscriber-Side Multi-Variant Fast Track Switching for MOQT"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ugur-moq-fast-switching-01</span>, <time datetime="2026-11-15" class="refDate">15 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ugur-moq-fast-switching-01">https://datatracker.ietf.org/doc/html/draft-ugur-moq-fast-switching-01</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC5905">[RFC5905]</dt>
         <dd>
@@ -6602,45 +6903,322 @@ registered.<a href="#section-14.4-2" class="pilcrow">¶</a></p>
 </div>
 </section>
 </div>
-<div id="acknowledgments">
+<div id="changelog">
 <section id="appendix-A">
+      <h2 id="name-change-log">
+<a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-change-log" class="section-name selfRef">Change Log</a>
+      </h2>
+<p id="appendix-A-1">RFC Editor's Note: Please remove this section prior to publication of
+a final version of this document.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+<div id="changes-since-01">
+<section id="appendix-A.1">
+        <h3 id="name-changes-since-draft-ietf-mo">
+<a href="#appendix-A.1" class="section-number selfRef">A.1. </a><a href="#name-changes-since-draft-ietf-mo" class="section-name selfRef">Changes since draft-ietf-moq-msf-01</a>
+        </h3>
+<div id="changes-01-editorial">
+<section id="appendix-A.1.1">
+          <h4 id="name-editorial-and-structural">
+<a href="#appendix-A.1.1" class="section-number selfRef">A.1.1. </a><a href="#name-editorial-and-structural" class="section-name selfRef">Editorial and structural</a>
+          </h4>
+<ul class="normal">
+<li class="normal" id="appendix-A.1.1-1.1">
+              <p id="appendix-A.1.1-1.1.1">Introduction rewritten to describe the problem MSF solves on top of MOQT,
+summarize what MSF specifies, and clarify that relays do not need to
+understand MSF.<a href="#appendix-A.1.1-1.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.1-1.2">
+              <p id="appendix-A.1.1-1.2.1">Security Considerations section added (previously a placeholder). It covers
+catalog integrity, key material in the catalog, metadata exposure, authorization tokens,
+variable substitution, publish tracks and connection URIs, resource exhaustion,
+timing information and track naming. New normative requirements include: a
+trackBaseKey <span class="bcp14">MUST NOT</span> be carried in a catalog unless the catalog is encrypted
+end-to-end so that only authorized subscribers can read it, or delivered over a channel
+that relays cannot observe;
+subscribers <span class="bcp14">MUST</span> bound decompressed object size; subscribers <span class="bcp14">MUST</span> detect catalog
+reference cycles; and catalogs <span class="bcp14">MUST</span> be validated after variable substitution.<a href="#appendix-A.1.1-1.2.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.1-1.3">
+              <p id="appendix-A.1.1-1.3.1">Aligned with draft-ietf-moq-transport-23 terminology: header extensions are now object
+properties, SUBSCRIBE_DONE is now PUBLISH_DONE, and the PRIOR_GROUP_ID_GAP property
+replaces the Prior Group ID Gap extension. References were updated to current versions
+of MOQT, LOC, C4M, MOQLOG, MOQMETRICS and PrivacyPassAuth.<a href="#appendix-A.1.1-1.3.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.1-1.4">
+              <p id="appendix-A.1.1-1.4.1">Catalog examples were corrected, and they now use "draft-02" as the version string.<a href="#appendix-A.1.1-1.4.1" class="pilcrow">¶</a></p>
+</li>
+          </ul>
+</section>
+</div>
+<div id="changes-01-packaging">
+<section id="appendix-A.1.2">
+          <h4 id="name-media-packaging-and-transmi">
+<a href="#appendix-A.1.2" class="section-number selfRef">A.1.2. </a><a href="#name-media-packaging-and-transmi" class="section-name selfRef">Media packaging and transmission</a>
+          </h4>
+<ul class="normal">
+<li class="normal" id="appendix-A.1.2-1.1">
+              <p id="appendix-A.1.2-1.1.1">Added LOC to MOQT Stream mapping (<a href="#loc-stream-mapping" class="auto internal xref">Section 4.1.1</a>). Publishers select "group"
+(default) or "object" mode, signaled via the new streamMapping key, and subscribers
+<span class="bcp14">MUST</span> support both modes. This replaces the -01 requirement that each Object be mapped
+to a new MOQT Stream. Objects <span class="bcp14">SHOULD</span> be placed on Subgroup 0 unless the mapping mode
+indicates otherwise.<a href="#appendix-A.1.2-1.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.2-1.2">
+              <p id="appendix-A.1.2-1.2.1">Added Multi-Variant Fast Track Switching. This consists of publisher packaging requirements
+(<a href="#packagingforswitching" class="auto internal xref">Section 4.3</a>) and a subscriber switching procedure with switch-point calculation
+(<a href="#mvfts" class="auto internal xref">Section 6.3</a>), and enables switching between alternate tracks with dissimilar keyframe intervals.<a href="#appendix-A.1.2-1.2.1" class="pilcrow">¶</a></p>
+</li>
+          </ul>
+</section>
+</div>
+<div id="changes-01-catalog">
+<section id="appendix-A.1.3">
+          <h4 id="name-catalog-2">
+<a href="#appendix-A.1.3" class="section-number selfRef">A.1.3. </a><a href="#name-catalog-2" class="section-name selfRef">Catalog</a>
+          </h4>
+<ul class="normal">
+<li class="normal" id="appendix-A.1.3-1.1">
+              <p id="appendix-A.1.3-1.1.1">A catalog <span class="bcp14">MAY</span> now reference other catalogs, via a new "catalog" packaging value.
+Only the top-level catalog track <span class="bcp14">MUST</span> be named "catalog".<a href="#appendix-A.1.3-1.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.3-1.2">
+              <p id="appendix-A.1.3-1.2.1">The catalog track <span class="bcp14">SHOULD</span> have a higher publisher priority than the tracks it describes.
+Subscribers <span class="bcp14">SHOULD</span> use a higher subscriber priority for the catalog subscription.<a href="#appendix-A.1.3-1.2.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.3-1.3">
+              <p id="appendix-A.1.3-1.3.1">Added an "update" delta operation for modifying fields of an existing track. This removes
+the -01 rule that track attributes are immutable once declared. Delta updates <span class="bcp14">MUST</span> now carry
+generatedAt and no other root fields. Illogical operations, such as adding an existing track
+or removing an unknown one, <span class="bcp14">MUST</span> cause the catalog to be rejected.<a href="#appendix-A.1.3-1.3.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.3-1.4">
+              <p id="appendix-A.1.3-1.4.1">Added a table of required fields per (packaging, role) pair (<a href="#requiredfields" class="auto internal xref">Section 5.2.4.1</a>).<a href="#appendix-A.1.3-1.4.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.3-1.5">
+              <p id="appendix-A.1.3-1.5.1">Track namespace is now a '/'-delimited string that maps to MOQT Track Namespace Fields,
+with 1-32 non-empty fields. Malformed values invalidate the catalog. A declared namespace
+replaces, rather than extends, the inherited one. Track names <span class="bcp14">MUST</span> be non-empty, and uniqueness
+now applies to the Full Track Name.<a href="#appendix-A.1.3-1.5.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.3-1.6">
+              <p id="appendix-A.1.3-1.6.1">depends entries may now reference a renderGroup (JSON Number) as well as a track name
+(JSON String). Every entry <span class="bcp14">MUST</span> resolve, or the catalog is invalid.<a href="#appendix-A.1.3-1.6.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.3-1.7">
+              <p id="appendix-A.1.3-1.7.1">New track fields:<a href="#appendix-A.1.3-1.7.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-A.1.3-1.7.2.1">
+                  <p id="appendix-A.1.3-1.7.2.1.1">packagingMetadata (<a href="#packagingmetadata" class="auto internal xref">Section 5.2.5</a>)<a href="#appendix-A.1.3-1.7.2.1.1" class="pilcrow">¶</a></p>
+</li>
+                <li class="normal" id="appendix-A.1.3-1.7.2.2">
+                  <p id="appendix-A.1.3-1.7.2.2.1">accessibleWindowTime (<a href="#accessiblewindowtime" class="auto internal xref">Section 5.2.45</a>), which defines a DVR window<a href="#appendix-A.1.3-1.7.2.2.1" class="pilcrow">¶</a></p>
+</li>
+                <li class="normal" id="appendix-A.1.3-1.7.2.3">
+                  <p id="appendix-A.1.3-1.7.2.3.1">keyframeSpacing (<a href="#keyframespacing" class="auto internal xref">Section 5.2.46</a>)<a href="#appendix-A.1.3-1.7.2.3.1" class="pilcrow">¶</a></p>
+</li>
+              </ul>
+</li>
+            <li class="normal" id="appendix-A.1.3-1.8">
+              <p id="appendix-A.1.3-1.8.1">New "data" track role.<a href="#appendix-A.1.3-1.8.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.3-1.9">
+              <p id="appendix-A.1.3-1.9.1">The track-level token field was removed. Publish tracks now use authInfo. The connectionURI
+and encryption fields were added to the track field table.<a href="#appendix-A.1.3-1.9.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.3-1.10">
+              <p id="appendix-A.1.3-1.10.1">initDataList gains "track-property" and "object-property" types. Its placement after the
+tracks array is relaxed from <span class="bcp14">MUST</span> to <span class="bcp14">SHOULD</span>.<a href="#appendix-A.1.3-1.10.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.3-1.11">
+              <p id="appendix-A.1.3-1.11.1">cipherSuite is now required only when encryptionScheme is "moq-secure-objects".<a href="#appendix-A.1.3-1.11.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.3-1.12">
+              <p id="appendix-A.1.3-1.12.1">targetLatency and timeline wallclock values are now defined relative to when content entered
+the encoder. The generatedAt restriction for non-live content was removed.<a href="#appendix-A.1.3-1.12.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.3-1.13">
+              <p id="appendix-A.1.3-1.13.1">Variable substitution: the restriction on variable-name characters was removed, and
+'+', '/', '=' and '.' are now permitted in values. Fragment pairs are split at the
+first '='. Name mapping is applied after substitution.<a href="#appendix-A.1.3-1.13.1" class="pilcrow">¶</a></p>
+</li>
+          </ul>
+</section>
+</div>
+<div id="changes-01-mediatimeline">
+<section id="appendix-A.1.4">
+          <h4 id="name-media-timeline">
+<a href="#appendix-A.1.4" class="section-number selfRef">A.1.4. </a><a href="#name-media-timeline" class="section-name selfRef">Media timeline</a>
+          </h4>
+<ul class="normal">
+<li class="normal" id="appendix-A.1.4-1.1">
+              <p id="appendix-A.1.4-1.1.1">A media timeline track <span class="bcp14">MUST NOT</span> mix the explicit and template formats (-01 allowed both).
+Entries are ordered by media time, and Group IDs need not be sequential.<a href="#appendix-A.1.4-1.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.4-1.2">
+              <p id="appendix-A.1.4-1.2.1">Catalog requirements now use the packaging field and drop the mimeType requirement.<a href="#appendix-A.1.4-1.2.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.4-1.3">
+              <p id="appendix-A.1.4-1.3.1">depends may reference renderGroups, with rules on when to reference a renderGroup versus
+individual tracks. Publishers <span class="bcp14">MUST</span> update depends when a referenced track ceases.<a href="#appendix-A.1.4-1.3.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.4-1.4">
+              <p id="appendix-A.1.4-1.4.1">Publishers <span class="bcp14">SHOULD</span> trim timelines to the accessible window, and subscribers <span class="bcp14">MUST</span> apply
+accessibleWindowTime constraints.<a href="#appendix-A.1.4-1.4.1" class="pilcrow">¶</a></p>
+</li>
+          </ul>
+</section>
+</div>
+<div id="changes-01-eventtimeline">
+<section id="appendix-A.1.5">
+          <h4 id="name-event-timeline">
+<a href="#appendix-A.1.5" class="section-number selfRef">A.1.5. </a><a href="#name-event-timeline" class="section-name selfRef">Event timeline</a>
+          </h4>
+<ul class="normal">
+<li class="normal" id="appendix-A.1.5-1.1">
+              <p id="appendix-A.1.5-1.1.1">Index keys changed from lowercase ('t', 'l', 'm') to uppercase ('T', 'L', 'M'). The
+'data' field may be any JSON value.<a href="#appendix-A.1.5-1.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.5-1.2">
+              <p id="appendix-A.1.5-1.2.1">Added event timeline header data, carried in the new MSF_EVENT_TIMELINE_HEADER track
+property (<a href="#eventtimeline-header-track-property" class="auto internal xref">Section 12.3.1</a>).<a href="#appendix-A.1.5-1.2.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.5-1.3">
+              <p id="appendix-A.1.5-1.3.1">depends and mimeType are no longer required. depends <span class="bcp14">MUST</span> list any media timeline
+tracks that the index references.<a href="#appendix-A.1.5-1.3.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.5-1.4">
+              <p id="appendix-A.1.5-1.4.1">The mapping of records to Groups is now defined per eventType. Sequential data <span class="bcp14">SHOULD</span>
+use independent objects at group start, and history-independent data <span class="bcp14">SHOULD</span> use one
+record per Group.<a href="#appendix-A.1.5-1.4.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.5-1.5">
+              <p id="appendix-A.1.5-1.5.1">Event timeline tracks may appear in publishTracks.<a href="#appendix-A.1.5-1.5.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.5-1.6">
+              <p id="appendix-A.1.5-1.6.1">Added a media-time indexing example.<a href="#appendix-A.1.5-1.6.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.5-1.7">
+              <p id="appendix-A.1.5-1.7.1">Well-known event types (<a href="#wellknowneventtypes" class="auto internal xref">Section 8.5</a>) moved into this section.<a href="#appendix-A.1.5-1.7.1" class="pilcrow">¶</a></p>
+</li>
+          </ul>
+</section>
+</div>
+<div id="changes-01-logmetrics">
+<section id="appendix-A.1.6">
+          <h4 id="name-log-and-metrics-tracks">
+<a href="#appendix-A.1.6" class="section-number selfRef">A.1.6. </a><a href="#name-log-and-metrics-tracks" class="section-name selfRef">Log and metrics tracks</a>
+          </h4>
+<ul class="normal">
+<li class="normal" id="appendix-A.1.6-1.1">
+              <p id="appendix-A.1.6-1.1.1">Namespaces are now taken from the catalog namespace field via the standard name mapping.
+Track names are the ASCII decimal priority or granularity level (previously a single
+binary byte).<a href="#appendix-A.1.6-1.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.6-1.2">
+              <p id="appendix-A.1.6-1.2.1">Publish authorization uses authInfo instead of token.<a href="#appendix-A.1.6-1.2.1" class="pilcrow">¶</a></p>
+</li>
+          </ul>
+</section>
+</div>
+<div id="changes-01-workflow">
+<section id="appendix-A.1.7">
+          <h4 id="name-workflow-2">
+<a href="#appendix-A.1.7" class="section-number selfRef">A.1.7. </a><a href="#name-workflow-2" class="section-name selfRef">Workflow</a>
+          </h4>
+<ul class="normal">
+<li class="normal" id="appendix-A.1.7-1.1">
+              <p id="appendix-A.1.7-1.1.1">New section defining the mapping of catalog strings to MOQT byte values (<a href="#namemapping" class="auto internal xref">Section 11.2</a>).
+It specifies UTF-8 encoding with no normalization or case folding, byte-exact comparison,
+prohibition of unpaired surrogates and NUL in naming fields, prohibition of a BOM at
+the beginning of the catalog document, and comparison of raw MOQT bytes against
+mapped catalog bytes.<a href="#appendix-A.1.7-1.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.7-1.2">
+              <p id="appendix-A.1.7-1.2.1">New wallclock time definition (<a href="#wallclock" class="auto internal xref">Section 11.6</a>): POSIX milliseconds since the epoch, UTC-derived.
+Clocks <span class="bcp14">SHOULD</span> be synchronized via NTP or PTP.<a href="#appendix-A.1.7-1.2.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.7-1.3">
+              <p id="appendix-A.1.7-1.3.1">The reserved fragment parameter "c4m" was renamed "cat". The namespace-name encoding section
+now clarifies its relationship to catalog strings.<a href="#appendix-A.1.7-1.3.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.7-1.4">
+              <p id="appendix-A.1.7-1.4.1">Ending a live broadcast now uses PUBLISH_DONE.<a href="#appendix-A.1.7-1.4.1" class="pilcrow">¶</a></p>
+</li>
+          </ul>
+</section>
+</div>
+<div id="changes-01-properties">
+<section id="appendix-A.1.8">
+          <h4 id="name-msf-properties-and-iana">
+<a href="#appendix-A.1.8" class="section-number selfRef">A.1.8. </a><a href="#name-msf-properties-and-iana" class="section-name selfRef">MSF properties and IANA</a>
+          </h4>
+<ul class="normal">
+<li class="normal" id="appendix-A.1.8-1.1">
+              <p id="appendix-A.1.8-1.1.1">MSF_COMPRESSION was assigned type 0x78 (track and object). It may also be carried in FETCH_OK.<a href="#appendix-A.1.8-1.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.8-1.2">
+              <p id="appendix-A.1.8-1.2.1">New initialization properties (<a href="#initialization-properties" class="auto internal xref">Section 12.2</a>): VIDEO_CONFIG (0x0D) and
+AUDIO_CONFIG (0x0F) carry init data as track or object properties.<a href="#appendix-A.1.8-1.2.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="appendix-A.1.8-1.3">
+              <p id="appendix-A.1.8-1.3.1">IANA: a new "MOQT Streaming Format (MSF) Parameters" registry group was added.<a href="#appendix-A.1.8-1.3.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-A.1.8-1.3.2.1">
+                  <p id="appendix-A.1.8-1.3.2.1.1">The "MSF Event Timeline Types" registry is now initially empty and adds Designated Expert
+guidance.<a href="#appendix-A.1.8-1.3.2.1.1" class="pilcrow">¶</a></p>
+</li>
+                <li class="normal" id="appendix-A.1.8-1.3.2.2">
+                  <p id="appendix-A.1.8-1.3.2.2.1">MSF_COMPRESSION and MSF_EVENT_TIMELINE_HEADER use the application-specific range
+and require no IANA action. Draft -01 requested registration.<a href="#appendix-A.1.8-1.3.2.2.1" class="pilcrow">¶</a></p>
+</li>
+              </ul>
+</li>
+          </ul>
+</section>
+</div>
+</section>
+</div>
+</section>
+</div>
+<div id="acknowledgments">
+<section id="appendix-B">
       <h2 id="name-acknowledgments">
 <a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
       </h2>
 <ul class="normal">
-<li class="normal" id="appendix-A-1.1">
-          <p id="appendix-A-1.1.1">the MoQ Workgroup and mailing lists.<a href="#appendix-A-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-B-1.1">
+          <p id="appendix-B-1.1.1">the MoQ Workgroup and mailing lists.<a href="#appendix-B-1.1.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
 </div>
 <div id="contributors">
-<section id="appendix-B">
+<section id="appendix-C">
       <h2 id="name-contributors">
 <a href="#name-contributors" class="section-name selfRef">Contributors</a>
       </h2>
-<p id="appendix-B-1">The following persons were the co-authors of the individual draft (draft-law-moq-warpstreamingformat) this document is based on:<a href="#appendix-B-1" class="pilcrow">¶</a></p>
+<p id="appendix-C-1">The following persons were the co-authors of the individual draft (draft-law-moq-warpstreamingformat)
+this document is based on:<a href="#appendix-C-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="appendix-B-2.1">
-          <p id="appendix-B-2.1.1">Luke Curley<a href="#appendix-B-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-C-2.1">
+          <p id="appendix-C-2.1.1">Luke Curley<a href="#appendix-C-2.1.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-B-2.2">
-          <p id="appendix-B-2.2.1">Victor Vasiliev<a href="#appendix-B-2.2.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-C-2.2">
+          <p id="appendix-C-2.2.1">Victor Vasiliev<a href="#appendix-C-2.2.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-B-2.3">
-          <p id="appendix-B-2.3.1">Suhas Nandakumar<a href="#appendix-B-2.3.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-C-2.3">
+          <p id="appendix-C-2.3.1">Suhas Nandakumar<a href="#appendix-C-2.3.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-B-2.4">
-          <p id="appendix-B-2.4.1">Kirill Pugin<a href="#appendix-B-2.4.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-C-2.4">
+          <p id="appendix-C-2.4.1">Kirill Pugin<a href="#appendix-C-2.4.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-B-2.5">
-          <p id="appendix-B-2.5.1">Will Law<a href="#appendix-B-2.5.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-C-2.5">
+          <p id="appendix-C-2.5.1">Will Law<a href="#appendix-C-2.5.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
 </div>
 <div id="authors-addresses">
-<section id="appendix-C">
+<section id="appendix-D">
       <h2 id="name-authors-addresses">
 <a href="#name-authors-addresses" class="section-name selfRef">Authors' Addresses</a>
       </h2>

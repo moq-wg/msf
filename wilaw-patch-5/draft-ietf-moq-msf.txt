@@ -5,8 +5,8 @@
 Media Over QUIC                                                   W. Law
 Internet-Draft                                                    Akamai
 Intended status: Informational                             S. Nandakumar
-Expires: 13 May 2027                                               Cisco
-                                                         9 November 2026
+Expires: 7 June 2027                                               Cisco
+                                                         4 December 2026
 
 
                          MOQT Streaming Format
@@ -49,7 +49,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 13 May 2027.
+   This Internet-Draft will expire on 7 June 2027.
 
 Copyright Notice
 
@@ -224,7 +224,15 @@ Table of Contents
      12.3.  Event Timeline Track properties
        12.3.1.  MSF_EVENT_TIMELINE_HEADER Track property
    13. Security Considerations
-     13.1.  Track naming
+     13.1.  Catalog integrity and authenticity
+     13.2.  Key material in the catalog
+     13.3.  Metadata exposure
+     13.4.  Authorization tokens
+     13.5.  Variable substitution
+     13.6.  Publish tracks and connection URIs
+     13.7.  Resource exhaustion
+     13.8.  Timing information
+     13.9.  Track naming
    14. IANA Considerations
      14.1.  "MOQT URI Fragment Types" registry
      14.2.  "MSF Event Timeline Types" registry
@@ -234,25 +242,76 @@ Table of Contents
    15. References
      15.1.  Normative References
      15.2.  Informative References
+   Appendix A.  Change Log
+     A.1.  Changes since draft-ietf-moq-msf-01
+       A.1.1.  Editorial and structural
+       A.1.2.  Media packaging and transmission
+       A.1.3.  Catalog
+       A.1.4.  Media timeline
+       A.1.5.  Event timeline
+       A.1.6.  Log and metrics tracks
+       A.1.7.  Workflow
+       A.1.8.  MSF properties and IANA
    Acknowledgments
    Contributors
    Authors' Addresses
 
 1.  Introduction
 
-   MOQT Streaming Format (MSF) is a media format designed to deliver LOC
-   [LOC] compliant media content over Media Over QUIC Transport (MOQT)
-   [MOQT].  MSF works by fragmenting the bitstream into objects that can
-   be independently transmitted.  MSF leverages a catalog format to
-   describe the output of the original publisher.  MSF specifies how
-   content should be packaged and signaled, defines how the catalog
-   communicates the content, specifies prioritization strategies for
-   real-time and workflows for beginning and terminating broadcasts.
-   MSF also details how end-subscribers may perform adaptive bitrate
-   switching.  MSF is targeted at real-time and interactive levels of
-   live latency, as well as VOD content.
+   Media over QUIC Transport (MOQT) [MOQT] is a publish/subscribe
+   protocol that delivers media and other data as named Tracks, each
+   composed of Groups and Objects, through a network of relays.  MOQT
+   deliberately leaves the meaning of Track payloads, the naming of
+   Tracks and the relationships between Tracks to the applications built
+   on top of it.  Independently developed publishers, relays and players
+   can only interoperate if they agree on these details.
 
-   This document describes version 1 of the streaming format.
+   The MOQT Streaming Format (MSF) defines that agreement for the
+   delivery of audio, video and associated timed data.  MSF specifies:
+
+   *  how media is packaged into MOQT Objects and Groups, using Low
+      Overhead Container (LOC) [LOC] payloads (Section 4);
+
+   *  a catalog, carried in its own MOQT Track, that describes the
+      tracks produced by an original publisher, their properties and
+      their relationships, and that can be updated incrementally as the
+      broadcast evolves (Section 5);
+
+   *  media timeline and event timeline tracks, which relate MOQT
+      Locations to media time and wallclock time and synchronize
+      ancillary data with the media (Section 7, Section 8);
+
+   *  how subscribers switch between alternate tracks with consistent
+      group durations, for adaptive bitrate playback (Section 5.2.13),
+      as well as across tracks with variable group durations
+      (Section 6.3);
+
+   *  how content protection (Section 4.4) and token-based authorization
+      (Section 11.5) are signalled.
+
+   *  how to initiate subscribers to publish tracks, such as might be
+      used to report logs and metrics to an analytics system (Section 9,
+      Section 10);
+
+   *  a URL format for addressing MSF content, and procedures for
+      starting and ending a broadcast.
+
+   MSF supports live content across a range of latency targets, from
+   real-time and interactive through to standard broadcast latency, as
+   well as video-on-demand (VOD) content.  An event timeline track is
+   defined, as an option for carrying additional data types, such as
+   timed-text captions and ad-insertion signaling.  Companion
+   specifications (Section 8.5) may also define custom packaging
+   formats.
+
+   MSF semantics are interpreted only by original publishers and end
+   subscribers.  Relays do not need to understand MSF: they forward and
+   cache MSF Tracks, including the catalog, as they would any other MOQT
+   Track.
+
+   This document describes version 1 of MSF.  While this document is an
+   Internet-Draft, the version is signaled in the catalog as described
+   in Section 5.1.1.
 
 2.  Conventions and Definitions
 
@@ -543,10 +602,12 @@ Table of Contents
    update.  As soon as an independent update is produced, it MUST be
    placed at the start of a new Group.
 
-   Subscribers accessing the catalog MUST use SUBSCRIBE with a Joining
-   FETCH (offset = 0) in order to obtain the latest complete catalog
-   along with all subsequent catalog objects, including delta updates,
-   that follow.
+   Subscribers accessing the catalog MUST use join at the largest Group
+   in order to obtain the latest complete catalog along with all
+   subsequent catalog objects, including delta updates, that follow.
+   This is achieved by issuing a SUBSCRIBE whose Location Filter starts
+   at the Next Object and carries FILL_PARAMETERS with a LOCATION_FILTER
+   of Relative Start 1.
 
    A catalog is a JSON [JSON] document, comprised of a series of
    mandatory and optional fields.  At a minimum, a catalog MUST provide
@@ -2014,7 +2075,8 @@ Table of Contents
 5.6.8.  Encrypted Audio/Video Tracks
 
    This example shows a catalog for encrypted LOC-packaged audio and
-   video tracks using MoQ Secure Objects with AES-128-GCM.
+   video tracks using MoQ Secure Objects with AES-128-GCM.  This catalog
+   is encrypted end-to-end and its content cannot be read by relays.
 
    {
      "version": "draft-02",
@@ -2281,7 +2343,8 @@ Table of Contents
    personalized advertising and reporting while maintaining
    cacheability.  Given a catalog request URI of:
 
-moqt://sports.example.com/catalog?a=1#msf:namespace--catalog&token=1234&id=bob&event=xyz
+   moqt://sports.example.com/catalog?a=1#msf:namespace--
+   catalog&token=1234&id=c3e5s7w&event=xyz
 
    The fragment parameters (token, id, event) are available for variable
    substitution.  The following catalog template:
@@ -2328,7 +2391,7 @@ moqt://sports.example.com/catalog?a=1#msf:namespace--catalog&token=1234&id=bob&e
          "renderGroup": 1
        },
        {
-         "name": "tracking-bob",
+         "name": "tracking-c3e5s7w",
          "namespace": "advertising-decisions/live-sports/xyz",
          "packaging": "eventtimeline",
          "isLive": true,
@@ -2728,9 +2791,9 @@ moqt://sports.example.com/catalog?a=1#msf:namespace--catalog&token=1234&id=bob&e
    [0, 2002, [0, 0], [1, 0], 1759924158381, 2002]
 
    This template indicates that the first entry has media time 0ms,
-   '[0,0]', and wallclock time 1759924158381.  Each subsequent entry
-   increments media time by 2002ms, '[1,0]' (next group, same object),
-   and wallclock by 2002ms.
+   location [0,0], and wallclock time 1759924158381.  Each subsequent
+   entry increments media time by 2002ms, location by [1,0] (next group,
+   same object), and wallclock by 2002ms.
 
 7.4.2.  Template Immutability
 
@@ -3298,7 +3361,15 @@ moqt://sports.example.com/catalog?a=1#msf:namespace--catalog&token=1234&id=bob&e
 
    is rendered as customer-livestream-123--catalog, and a track named
    "café" in the same namespace is rendered as customer-livestream-123--
-   caf.c3.a9.
+   caf.c3.a9.  This difference between the catalog namespace form and
+   the URL namespace form is intentional: the catalog uses slash-
+   separated namespace fields, whereas URLs use the MOQT namespace-name
+   serialization described above, with hyphen separators and period-
+   based byte escaping.
+
+   Publishers wanting easily readable URLs SHOULD use [A-Za-z0-9_] in
+   namespace fields and track names, since those characters need no
+   escaping.
 
 11.1.3.  Example MSF URLs
 
@@ -3724,9 +3795,189 @@ moqt://relay.example.com/moqt#msf:namespace--name&cat=eyJhbGciOiJFZERTQSJ9...
 
 13.  Security Considerations
 
-   TODO
+   MSF inherits the security properties of [MOQT] and of the underlying
+   QUIC or WebTransport session, which provide confidentiality and
+   integrity on each hop between endpoints and relays.  MSF does not, by
+   itself, provide end-to-end integrity or confidentiality between the
+   original publisher and the final subscriber.  Relays are in a
+   position to read, cache, drop, delay or alter any content that is not
+   protected end-to-end, including catalogs, timeline tracks and
+   unencrypted media.  The considerations below describe the additional
+   risks introduced by the features defined in this document.
 
-13.1.  Track naming
+13.1.  Catalog integrity and authenticity
+
+   The catalog (Section 5) controls how a subscriber locates, selects,
+   decodes, decrypts and authorizes access to content.  An attacker able
+   to modify a catalog in transit or in a relay cache could, for
+   example, substitute track names or namespaces, alter codec or
+   initialization data, remove or alter authorization and encryption
+   fields, or insert publish tracks and connection URIs that direct the
+   subscriber to an endpoint of the attacker's choosing.
+
+   MSF does not define a catalog signature mechanism.  Where relays are
+   not fully trusted, publishers SHOULD protect catalog objects end-to-
+   end, for example by using [SecureObjects] on the catalog track, and
+   subscribers SHOULD reject catalog objects that fail authentication.
+   Subscribers SHOULD treat every catalog field as untrusted input and
+   validate it against the constraints in this document before acting on
+   it.  A catalog that violates those constraints, such as a delta
+   update that fails to apply (Section 5.3) or a name that cannot be
+   mapped (Section 11.2), MUST be treated as invalid.
+
+13.2.  Key material in the catalog
+
+   The trackBaseKey field (Section 5.2.41) carries raw key material from
+   which content encryption keys are derived.  Any party that can read a
+   catalog containing this field can decrypt the corresponding tracks.
+   Because catalogs are routinely cached and forwarded by relays,
+   publishing a trackBaseKey in a catalog that is not itself encrypted
+   end-to-end defeats the purpose of content encryption (Section 4.4)
+   with respect to every relay on the path.
+
+   Publishers MUST NOT include a trackBaseKey in a catalog unless that
+   catalog is encrypted end-to-end such that only authorized subscribers
+   can read it, or is delivered to subscribers over a channel that
+   relays cannot observe.  Deployments that require relays to be
+   excluded from access to content keys SHOULD deliver key material
+   through the key management system ([E2EE-MLS] or equivalent) rather
+   than through the catalog.  The keyId field (Section 5.2.40) is not
+   secret, but it can reveal information about key rotation and
+   entitlement tiers and SHOULD NOT encode sensitive information.
+
+13.3.  Metadata exposure
+
+   When media is encrypted with [SecureObjects], Group IDs, Object IDs,
+   object sizes, timing, priorities, Track Namespaces and Track Names
+   remain visible to relays.  These can reveal the content type,
+   bitrate, frame structure, scene complexity and, through track and
+   namespace naming, the identity of the broadcast or of individual
+   participants.  An unencrypted catalog additionally exposes codec
+   parameters, labels, languages and the relationships between tracks.
+   Publishers concerned about traffic analysis SHOULD avoid placing
+   identifying information in Track Namespaces, Track Names and catalog
+   labels, and SHOULD encrypt the catalog end-to-end.
+
+13.4.  Authorization tokens
+
+   Authorization tokens (Section 11.5) may appear in the authInfo
+   catalog field, in URI fragment parameters (Section 11.1.1,
+   Section 5.2.43) and in MOQT control messages (Section 11.5.3).  Each
+   location carries distinct risks:
+
+   *  Tokens written directly into a catalog are visible to every relay
+      that caches the catalog and to every subscriber that receives it.
+      Such tokens are effectively shared bearer credentials.  Publishers
+      SHOULD NOT place per-subscriber credentials directly in a
+      cacheable catalog; per-subscriber tokens SHOULD instead be
+      supplied through variable substitution or out-of-band
+      provisioning.  Any token placed in a catalog SHOULD be narrowly
+      scoped and short-lived.
+
+   *  URI fragments are not sent to the server during connection
+      establishment, but they are commonly retained in browser history,
+      application logs, bookmarks and shared links.  Tokens supplied in
+      fragments SHOULD be short-lived and scoped to the specific content
+      they authorize.
+
+   *  Tokens presented in MOQT control messages are visible to the relay
+      that terminates the session.  Relays are therefore trusted with
+      the tokens they receive.  MOQT ({MOQT, section 15.3}} details
+      specific security requirements for relays in this regard.
+
+   Bearer tokens are susceptible to replay by any party that obtains
+   them.  The replay protections, binding mechanisms and validation
+   rules of the selected authorization scheme ([C4M], [PrivacyPassAuth])
+   apply.
+
+13.5.  Variable substitution
+
+   Variable substitution (Section 5.4) inserts values taken from the URI
+   fragment into catalog fields.  The restricted character set for
+   variable values limits structural injection into the catalog, but
+   substituted values remain attacker-controlled whenever the URI was
+   crafted or modified by a third party.  A malicious link could, for
+   example, cause a subscriber to subscribe to a different Track
+   Namespace, present a token to an unintended track, or publish logs
+   and metrics under an identifier of the attacker's choosing.
+
+   Subscribers MUST validate the catalog after substitution, including
+   applying the rules of Section 11.2 to any substituted name or
+   namespace.  Subscribers SHOULD NOT apply variable substitution to
+   fields that determine a network endpoint, such as Connection URI
+   (Section 5.2.37), unless the application explicitly trusts the source
+   of the URI.
+
+   Personalization values, such as viewer identifiers, become visible to
+   relays when they are substituted into Track Namespaces or Track
+   Names, since those names are carried in MOQT control messages.
+   Applications SHOULD use opaque, non-identifying values for this
+   purpose.
+
+13.6.  Publish tracks and connection URIs
+
+   Publish tracks (Section 5.1.5) and the Connection URI field
+   (Section 5.2.37) allow a catalog to instruct a subscriber to open new
+   connections and to upload data.  A malicious or tampered catalog
+   could use these to direct subscribers to connect to arbitrary hosts,
+   to generate unwanted load against a third party, or to exfiltrate
+   client-side data.
+
+   Subscribers SHOULD only publish to endpoints permitted by local
+   application policy, for example endpoints within the same
+   administrative domain as the catalog source, and SHOULD ignore
+   publish tracks that do not satisfy that policy.  Subscribers SHOULD
+   rate-limit the data they publish on log (Section 9) and metrics
+   (Section 10) tracks.
+
+   Log and metrics data may contain identifiers, network information,
+   device characteristics and viewing behavior.  Applications SHOULD
+   collect only the data necessary for their purpose, SHOULD obtain any
+   user consent required by applicable policy, and SHOULD avoid
+   including direct personal identifiers in Track Namespaces, Track
+   Names or payloads.
+
+13.7.  Resource exhaustion
+
+   Several MSF mechanisms allow a publisher, or an attacker able to
+   modify content, to cause a subscriber to consume excessive resources:
+
+   *  Compressed payloads (Section 12.1) may expand to a size far larger
+      than the transmitted object.  Subscribers MUST enforce an upper
+      bound on the decompressed size of any catalog, media timeline or
+      event timeline object and SHOULD abort decompression when that
+      bound is exceeded.
+
+   *  Catalogs, media timelines and event timelines are JSON documents
+      that can be arbitrarily large or deeply nested.  Subscribers
+      SHOULD bound the document size, nesting depth, number of tracks
+      and number of timeline records they are willing to process.
+
+   *  Long chains of delta updates (Section 5.3) increase processing
+      cost for joining subscribers.  Subscribers MAY bound the number of
+      delta updates they will apply before requiring a new independent
+      catalog.
+
+   *  A catalog may reference other catalogs.  Subscribers MUST detect
+      reference cycles and SHOULD bound the depth of catalog references
+      they will follow.
+
+   *  Independent media timeline objects (Section 7) and event timeline
+      objects (Section 8) contain the accumulated history of the track
+      and can grow without limit over long broadcasts.  Publishers
+      SHOULD trim timelines to the accessible window, and subscribers
+      SHOULD bound the size of timeline objects they will retain.
+
+13.8.  Timing information
+
+   Target latency, buffer and wallclock values (Section 11.6) influence
+   when subscribers render content.  Manipulated values, or clocks that
+   are not synchronized to UTC, can cause excessive buffering, playback
+   stalls or loss of synchronization between subscribers.  Subscribers
+   SHOULD apply sanity bounds to these values and SHOULD NOT rely on
+   them for any security decision.
+
+13.9.  Track naming
 
    Track names and namespaces are compared as raw bytes (Section 11.2).
    Because no Unicode normalization or case folding is applied, visually
@@ -4003,9 +4254,9 @@ moqt://relay.example.com/moqt#msf:namespace--name&cat=eyJhbGciOiJFZERTQSJ9...
    [MVFTS]    Ugur, D., Gürel, Z., and A. C. Begen, "Subscriber-Side
               Multi-Variant Fast Track Switching for MOQT", Work in
               Progress, Internet-Draft, draft-ugur-moq-fast-switching-
-              00, 13 October 2026,
+              01, 15 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-ugur-moq-
-              fast-switching-00>.
+              fast-switching-01>.
 
    [RFC5905]  Mills, D., Martin, J., Ed., Burbank, J., and W. Kasch,
               "Network Time Protocol Version 4: Protocol and Algorithms
@@ -4033,6 +4284,200 @@ moqt://relay.example.com/moqt#msf:namespace--name&cat=eyJhbGciOiJFZERTQSJ9...
               draft-wilaw-moq-webvtt-msf-00, 6 July 2026,
               <https://datatracker.ietf.org/doc/html/draft-wilaw-moq-
               webvtt-msf-00>.
+
+Appendix A.  Change Log
+
+   RFC Editor's Note: Please remove this section prior to publication of
+   a final version of this document.
+
+A.1.  Changes since draft-ietf-moq-msf-01
+
+A.1.1.  Editorial and structural
+
+   *  Introduction rewritten to describe the problem MSF solves on top
+      of MOQT, summarize what MSF specifies, and clarify that relays do
+      not need to understand MSF.
+
+   *  Security Considerations section added (previously a placeholder).
+      It covers catalog integrity, key material in the catalog, metadata
+      exposure, authorization tokens, variable substitution, publish
+      tracks and connection URIs, resource exhaustion, timing
+      information and track naming.  New normative requirements include:
+      a trackBaseKey MUST NOT be carried in a catalog unless the catalog
+      is encrypted end-to-end so that only authorized subscribers can
+      read it, or delivered over a channel that relays cannot observe;
+      subscribers MUST bound decompressed object size; subscribers MUST
+      detect catalog reference cycles; and catalogs MUST be validated
+      after variable substitution.
+
+   *  Aligned with draft-ietf-moq-transport-23 terminology: header
+      extensions are now object properties, SUBSCRIBE_DONE is now
+      PUBLISH_DONE, and the PRIOR_GROUP_ID_GAP property replaces the
+      Prior Group ID Gap extension.  References were updated to current
+      versions of MOQT, LOC, C4M, MOQLOG, MOQMETRICS and
+      PrivacyPassAuth.
+
+   *  Catalog examples were corrected, and they now use "draft-02" as
+      the version string.
+
+A.1.2.  Media packaging and transmission
+
+   *  Added LOC to MOQT Stream mapping (Section 4.1.1).  Publishers
+      select "group" (default) or "object" mode, signaled via the new
+      streamMapping key, and subscribers MUST support both modes.  This
+      replaces the -01 requirement that each Object be mapped to a new
+      MOQT Stream.  Objects SHOULD be placed on Subgroup 0 unless the
+      mapping mode indicates otherwise.
+
+   *  Added Multi-Variant Fast Track Switching.  This consists of
+      publisher packaging requirements (Section 4.3) and a subscriber
+      switching procedure with switch-point calculation (Section 6.3),
+      and enables switching between alternate tracks with dissimilar
+      keyframe intervals.
+
+A.1.3.  Catalog
+
+   *  A catalog MAY now reference other catalogs, via a new "catalog"
+      packaging value.  Only the top-level catalog track MUST be named
+      "catalog".
+
+   *  The catalog track SHOULD have a higher publisher priority than the
+      tracks it describes.  Subscribers SHOULD use a higher subscriber
+      priority for the catalog subscription.
+
+   *  Added an "update" delta operation for modifying fields of an
+      existing track.  This removes the -01 rule that track attributes
+      are immutable once declared.  Delta updates MUST now carry
+      generatedAt and no other root fields.  Illogical operations, such
+      as adding an existing track or removing an unknown one, MUST cause
+      the catalog to be rejected.
+
+   *  Added a table of required fields per (packaging, role) pair
+      (Section 5.2.4.1).
+
+   *  Track namespace is now a '/'-delimited string that maps to MOQT
+      Track Namespace Fields, with 1-32 non-empty fields.  Malformed
+      values invalidate the catalog.  A declared namespace replaces,
+      rather than extends, the inherited one.  Track names MUST be non-
+      empty, and uniqueness now applies to the Full Track Name.
+
+   *  depends entries may now reference a renderGroup (JSON Number) as
+      well as a track name (JSON String).  Every entry MUST resolve, or
+      the catalog is invalid.
+
+   *  New track fields:
+
+      -  packagingMetadata (Section 5.2.5)
+
+      -  accessibleWindowTime (Section 5.2.45), which defines a DVR
+         window
+
+      -  keyframeSpacing (Section 5.2.46)
+
+   *  New "data" track role.
+
+   *  The track-level token field was removed.  Publish tracks now use
+      authInfo.  The connectionURI and encryption fields were added to
+      the track field table.
+
+   *  initDataList gains "track-property" and "object-property" types.
+      Its placement after the tracks array is relaxed from MUST to
+      SHOULD.
+
+   *  cipherSuite is now required only when encryptionScheme is "moq-
+      secure-objects".
+
+   *  targetLatency and timeline wallclock values are now defined
+      relative to when content entered the encoder.  The generatedAt
+      restriction for non-live content was removed.
+
+   *  Variable substitution: the restriction on variable-name characters
+      was removed, and '+', '/', '=' and '.' are now permitted in
+      values.  Fragment pairs are split at the first '='.  Name mapping
+      is applied after substitution.
+
+A.1.4.  Media timeline
+
+   *  A media timeline track MUST NOT mix the explicit and template
+      formats (-01 allowed both).  Entries are ordered by media time,
+      and Group IDs need not be sequential.
+
+   *  Catalog requirements now use the packaging field and drop the
+      mimeType requirement.
+
+   *  depends may reference renderGroups, with rules on when to
+      reference a renderGroup versus individual tracks.  Publishers MUST
+      update depends when a referenced track ceases.
+
+   *  Publishers SHOULD trim timelines to the accessible window, and
+      subscribers MUST apply accessibleWindowTime constraints.
+
+A.1.5.  Event timeline
+
+   *  Index keys changed from lowercase ('t', 'l', 'm') to uppercase
+      ('T', 'L', 'M').  The 'data' field may be any JSON value.
+
+   *  Added event timeline header data, carried in the new
+      MSF_EVENT_TIMELINE_HEADER track property (Section 12.3.1).
+
+   *  depends and mimeType are no longer required. depends MUST list any
+      media timeline tracks that the index references.
+
+   *  The mapping of records to Groups is now defined per eventType.
+      Sequential data SHOULD use independent objects at group start, and
+      history-independent data SHOULD use one record per Group.
+
+   *  Event timeline tracks may appear in publishTracks.
+
+   *  Added a media-time indexing example.
+
+   *  Well-known event types (Section 8.5) moved into this section.
+
+A.1.6.  Log and metrics tracks
+
+   *  Namespaces are now taken from the catalog namespace field via the
+      standard name mapping.  Track names are the ASCII decimal priority
+      or granularity level (previously a single binary byte).
+
+   *  Publish authorization uses authInfo instead of token.
+
+A.1.7.  Workflow
+
+   *  New section defining the mapping of catalog strings to MOQT byte
+      values (Section 11.2).  It specifies UTF-8 encoding with no
+      normalization or case folding, byte-exact comparison, prohibition
+      of unpaired surrogates and NUL in naming fields, prohibition of a
+      BOM at the beginning of the catalog document, and comparison of
+      raw MOQT bytes against mapped catalog bytes.
+
+   *  New wallclock time definition (Section 11.6): POSIX milliseconds
+      since the epoch, UTC-derived.  Clocks SHOULD be synchronized via
+      NTP or PTP.
+
+   *  The reserved fragment parameter "c4m" was renamed "cat".  The
+      namespace-name encoding section now clarifies its relationship to
+      catalog strings.
+
+   *  Ending a live broadcast now uses PUBLISH_DONE.
+
+A.1.8.  MSF properties and IANA
+
+   *  MSF_COMPRESSION was assigned type 0x78 (track and object).  It may
+      also be carried in FETCH_OK.
+
+   *  New initialization properties (Section 12.2): VIDEO_CONFIG (0x0D)
+      and AUDIO_CONFIG (0x0F) carry init data as track or object
+      properties.
+
+   *  IANA: a new "MOQT Streaming Format (MSF) Parameters" registry
+      group was added.
+
+      -  The "MSF Event Timeline Types" registry is now initially empty
+         and adds Designated Expert guidance.
+
+      -  MSF_COMPRESSION and MSF_EVENT_TIMELINE_HEADER use the
+         application-specific range and require no IANA action.  Draft
+         -01 requested registration.
 
 Acknowledgments
 
