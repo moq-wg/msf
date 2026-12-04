@@ -5,8 +5,8 @@
 Media Over QUIC                                                   W. Law
 Internet-Draft                                                    Akamai
 Intended status: Informational                             S. Nandakumar
-Expires: 15 May 2027                                               Cisco
-                                                        11 November 2026
+Expires: 7 June 2027                                               Cisco
+                                                         4 December 2026
 
 
                          MOQT Streaming Format
@@ -49,7 +49,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 15 May 2027.
+   This Internet-Draft will expire on 7 June 2027.
 
 Copyright Notice
 
@@ -173,6 +173,7 @@ Table of Contents
        7.1.1.  Explicit entry format
      7.2.  Media Timeline Catalog requirements
      7.3.  Media Timeline track updating
+       7.3.1.  Accessing the media timeline
      7.4.  Media Timeline Template
        7.4.1.  Template Format
        7.4.2.  Template Immutability
@@ -221,8 +222,10 @@ Table of Contents
        12.1.1.  MSF_COMPRESSION Track Property
        12.1.2.  MSF_COMPRESSION Object Property
      12.2.  Initialization properties
-     12.3.  Event Timeline Track properties
-       12.3.1.  MSF_EVENT_TIMELINE_HEADER Track property
+     12.3.  Media Timeline Track properties
+       12.3.1.  MSF_MEDIA_TIMELINE_INDEX Object property
+     12.4.  Event Timeline Track properties
+       12.4.1.  MSF_EVENT_TIMELINE_HEADER Track property
    13. Security Considerations
      13.1.  Catalog integrity and authenticity
      13.2.  Key material in the catalog
@@ -242,6 +245,18 @@ Table of Contents
    15. References
      15.1.  Normative References
      15.2.  Informative References
+   Appendix A.  Change Log
+     A.1.  Changes since draft-ietf-moq-msf-02
+       A.1.1.  Media timeline
+     A.2.  Changes since draft-ietf-moq-msf-01
+       A.2.1.  Editorial and structural
+       A.2.2.  Media packaging and transmission
+       A.2.3.  Catalog
+       A.2.4.  Media timeline
+       A.2.5.  Event timeline
+       A.2.6.  Log and metrics tracks
+       A.2.7.  Workflow
+       A.2.8.  MSF properties and IANA
    Acknowledgments
    Contributors
    Authors' Addresses
@@ -276,8 +291,8 @@ Table of Contents
       as well as across tracks with variable group durations
       (Section 6.3);
 
-   *  how (Section 4.4) and token-based authorization (Section 11.5) are
-      signalled.
+   *  how content protection (Section 4.4) and token-based authorization
+      (Section 11.5) are signalled.
 
    *  how to initiate subscribers to publish tracks, such as might be
       used to report logs and metrics to an analytics system (Section 9,
@@ -2639,16 +2654,18 @@ Table of Contents
    accessibility window defined by the Accessible Window Time
    Section 5.2.45 track property.  Publishers of media timeline tracks
    SHOULD trim their media timeline so as to not describe content
-   outside of the availability window.  Subscribers of media timeline
+   outside of the availability window, by omitting such Groups from the
+   media timeline index (Section 7.3).  Subscribers of media timeline
    tracks MUST apply any Accessible Window Time constraints before
    attempting to retrieve content based on a media timeline description.
 
 7.1.  Media Timeline track payload
 
-   A media timeline track is a JSON [JSON] document.  This document MAY
-   be compressed using the MSF_COMPRESSION property (Section 12.1).  The
-   document supports two formats: an explicit entry format and a
-   template format.  A media timeline track MUST NOT use both formats.
+   The payload of each media timeline Object is a JSON [JSON] document.
+   This document MAY be compressed using the MSF_COMPRESSION property
+   (Section 12.1).  A media timeline supports two formats: an explicit
+   entry format and a template format.  A media timeline track MUST NOT
+   use both formats.
 
    The media timeline payload describes when a Group is published within
    a track.  While usually regular in cadence, this publication may also
@@ -2660,9 +2677,11 @@ Table of Contents
 
 7.1.1.  Explicit entry format
 
-   The explicit format contains an array of records.  Each record
-   consists of an array of three required items, whose ordinal position
-   defines their type:
+   In the explicit format, the payload of each media timeline Object is
+   a JSON Array of one or more records.  See Section 7.3 for how records
+   are distributed across Objects and Groups.  Each record consists of
+   an array of three required items, whose ordinal position defines
+   their type:
 
    *  The first item holds the media presentation timestamp, expressed
       as a JSON Number.  This value MUST match the media presentation
@@ -2682,9 +2701,10 @@ Table of Contents
       assets, or if the wallclock time is not known, the value SHOULD be
       0.
 
-   The media timeline track is ordered by media time.
+   Records are ordered by media time within each Object, and across the
+   Objects and Groups of the track.
 
-   An example media timeline is shown below:
+   An example media timeline Object payload is shown below:
 
    [
      [0, [0,0], 1759924158381],
@@ -2715,15 +2735,76 @@ Table of Contents
 
 7.3.  Media Timeline track updating
 
-   The publisher MUST publish an independent media timeline in the first
-   MOQT Object of each MOQT Group of a media timeline track.  An
-   independent media timeline object MUST contain all media timeline
-   records accumulated and accessible up to that point, allowing a
-   subscriber joining at any group boundary to receive the accessible
-   timeline history.  The publisher MAY publish incremental updates in
-   the second and subsequent Objects within each Group.  Incremental
-   updates contain only new media timeline records since the previous
-   media timeline Object in that Group.
+   The records of a media timeline track are divided into pages, and
+   each MOQT Group of the track carries exactly one page.  A page is a
+   run of consecutive records.  The publisher chooses the number of
+   records in each page.  This number is not signaled and MAY vary
+   between pages.  Bounding the size of each page allows a subscriber to
+   retrieve only the part of the timeline that it needs, rather than the
+   complete history of the track.
+
+   Each record MUST be published in exactly one Group.  Every record in
+   a Group MUST have a media presentation timestamp greater than that of
+   every record in any Group of the same track with a lower Group ID.
+
+   The first Object (Object ID 0) of each Group carries the first record
+   or records of the page.  Each subsequent Object in that Group carries
+   only the records added since the previous Object in that Group.
+   Every media timeline Object MUST carry at least one record.  The page
+   held by a Group is the concatenation, in Object ID order, of the
+   records carried by all Objects in that Group.  When the publisher
+   decides that a page is complete, it starts a new Group with the next
+   record.  For content that is not live, the publisher MAY carry each
+   complete page in a single Object.
+
+   The first Object of each Group MUST carry the
+   MSF_MEDIA_TIMELINE_INDEX Object property (Section 12.3.1).  The index
+   lists the Group ID and the first record of each accessible Group of
+   the track, up to and including the current Group.  A subscriber can
+   therefore learn the full extent of the accessible timeline, and the
+   Group holding any part of it, from the first Object of the latest
+   Group alone.
+
+   Publishers SHOULD omit from the index any Group whose records
+   describe only content outside the accessibility window defined by the
+   Accessible Window Time Section 5.2.45 track property.
+
+7.3.1.  Accessing the media timeline
+
+   A subscriber retrieves the media timeline as follows:
+
+   1.  The subscriber MUST join at the largest Group in order to obtain
+       all Objects of the latest Group along with all subsequent
+       Objects.  This is achieved by issuing a SUBSCRIBE whose Location
+       Filter starts at the Next Object and carries FILL_PARAMETERS with
+       a LOCATION_FILTER of Relative Start 1.
+
+   2.  The subscriber reads the MSF_MEDIA_TIMELINE_INDEX property of the
+       first Object of that Group.  The first index entry and the most
+       recent record received together describe the extent of the
+       accessible timeline.  A subscriber can use this extent, for
+       example to build a seek bar, without retrieving any earlier
+       Group.
+
+   3.  To locate content that precedes the first record of the latest
+       Group, the subscriber selects the index entry with the greatest
+       media presentation timestamp that is less than or equal to the
+       target media time, and uses FETCH to retrieve all Objects of the
+       Group identified by that entry.  The subscriber then searches the
+       records of that Group.  A target expressed in wallclock time is
+       handled in the same way, using the wallclock time of each index
+       entry.
+
+   Group IDs listed in the index need not be contiguous.  A subscriber
+   MUST NOT infer the Group ID that holds a record from any value other
+   than the index.  As each new Group of the media timeline track
+   begins, the subscriber receives an updated index with its first
+   Object.
+
+   A subscriber MAY retain records from Groups it has previously
+   retrieved, and MAY discard them in order to bound its memory use,
+   since any Group listed in the index can be retrieved again with
+   FETCH.
 
 7.4.  Media Timeline Template
 
@@ -2779,9 +2860,9 @@ Table of Contents
    [0, 2002, [0, 0], [1, 0], 1759924158381, 2002]
 
    This template indicates that the first entry has media time 0ms,
-   '[0,0]', and wallclock time 1759924158381.  Each subsequent entry
-   increments media time by 2002ms, '[1,0]' (next group, same object),
-   and wallclock by 2002ms.
+   location [0,0], and wallclock time 1759924158381.  Each subsequent
+   entry increments media time by 2002ms, location by [1,0] (next group,
+   same object), and wallclock by 2002ms.
 
 7.4.2.  Template Immutability
 
@@ -2819,7 +2900,7 @@ Table of Contents
    the track.
 
    This header data is communicated by the MSF_EVENT_TIMELINE_HEADER
-   Track property Section 12.3.1.
+   Track property Section 12.4.1.
 
    Subscribers to an Event Timeline Track MUST check for the presence of
    this track property before parsing the payload of the event timeline
@@ -3349,7 +3430,15 @@ Table of Contents
 
    is rendered as customer-livestream-123--catalog, and a track named
    "café" in the same namespace is rendered as customer-livestream-123--
-   caf.c3.a9.
+   caf.c3.a9.  This difference between the catalog namespace form and
+   the URL namespace form is intentional: the catalog uses slash-
+   separated namespace fields, whereas URLs use the MOQT namespace-name
+   serialization described above, with hyphen separators and period-
+   based byte escaping.
+
+   Publishers wanting easily readable URLs SHOULD use [A-Za-z0-9_] in
+   namespace fields and track names, since those characters need no
+   escaping.
 
 11.1.3.  Example MSF URLs
 
@@ -3756,9 +3845,48 @@ moqt://relay.example.com/moqt#msf:namespace--name&cat=eyJhbGciOiJFZERTQSJ9...
    Section 5.2.14 field referencing an Initialization Data List
    Section 5.1.7 entry with a type of 'object-property'.
 
-12.3.  Event Timeline Track properties
+12.3.  Media Timeline Track properties
 
-12.3.1.  MSF_EVENT_TIMELINE_HEADER Track property
+12.3.1.  MSF_MEDIA_TIMELINE_INDEX Object property
+
+   Object Property type: 0x7C
+
+   The MSF_MEDIA_TIMELINE_INDEX Object property carries the index of a
+   media timeline track (Section 7.3).  Publishers MUST include this
+   property on the first Object (Object ID 0) of each Group of a media
+   timeline track that uses the explicit entry format (Section 7.1.1).
+   Publishers MUST NOT include it on any other Object.
+
+   The value of the property is a UTF-8 [UTF8] encoded JSON [JSON] Array
+   of index entries, ordered by media time.  Each index entry is a JSON
+   Array of two items:
+
+   *  The Group ID of a Group of the media timeline track, expressed as
+      a JSON Number.
+
+   *  The first record of that Group, in the format defined in
+      Section 7.1.1.
+
+   The index MUST contain an entry for each accessible Group of the
+   track that precedes the current Group, where the current Group is the
+   Group whose first Object carries the property.  The index MUST also
+   contain an entry for the current Group, and that entry MUST be the
+   last entry.
+
+   An example index value is shown below.  In this example, each page
+   holds 1000 records describing 2002 ms Groups of the referenced media
+   tracks, and the property is carried by the first Object of Group 2 of
+   the media timeline track:
+
+   [
+     [0, [0, [0,0], 1759924158381]],
+     [1, [2002000, [1000,0], 1759926160381]],
+     [2, [4004000, [2000,0], 1759928162381]]
+   ]
+
+12.4.  Event Timeline Track properties
+
+12.4.1.  MSF_EVENT_TIMELINE_HEADER Track property
 
    Track Property type: 0x7B
 
@@ -3942,11 +4070,18 @@ moqt://relay.example.com/moqt#msf:namespace--name&cat=eyJhbGciOiJFZERTQSJ9...
       reference cycles and SHOULD bound the depth of catalog references
       they will follow.
 
-   *  Independent media timeline objects (Section 7) and event timeline
-      objects (Section 8) contain the accumulated history of the track
-      and can grow without limit over long broadcasts.  Publishers
-      SHOULD trim timelines to the accessible window, and subscribers
-      SHOULD bound the size of timeline objects they will retain.
+   *  Independent event timeline objects (Section 8) contain the
+      accumulated history of the track and can grow without limit over
+      long broadcasts.  Publishers SHOULD trim event timelines to the
+      accessible window, and subscribers SHOULD bound the size of event
+      timeline objects they will retain.
+
+   *  The number of records in each media timeline Group (Section 7.3)
+      is chosen by the publisher, and the MSF_MEDIA_TIMELINE_INDEX
+      property (Section 12.3.1) gains one entry per Group over the life
+      of the track.  Publishers SHOULD trim the index to the accessible
+      window.  Subscribers SHOULD bound the number of records per Group
+      and the number of index entries they are willing to process.
 
 13.8.  Timing information
 
@@ -3975,7 +4110,7 @@ moqt://relay.example.com/moqt#msf:namespace--name&cat=eyJhbGciOiJFZERTQSJ9...
    Timeline Types" registry (Section 14.2) and the "MSF Compression
    Algorithms" registry (Section 14.4) defined below.  It also registers
    one entry in the existing "MOQT URI Fragment Types" registry and
-   documents two Property Type values that require no IANA action.
+   documents three Property Type values that require no IANA action.
 
 14.1.  "MOQT URI Fragment Types" registry
 
@@ -4056,14 +4191,15 @@ moqt://relay.example.com/moqt#msf:namespace--name&cat=eyJhbGciOiJFZERTQSJ9...
    defined directly by this specification and require no coordination
    with IANA.
 
-   The MSF_EVENT_TIMELINE_HEADER Track property (Section 12.3.1) uses
-   Property Type value 0x7B, which falls within the same range and
-   likewise requires no IANA action.  Implementers should note the
-   caveat in [MOQT], Section 8.4 regarding this range: because
-   application-specific codepoints are not coordinated across
-   independently developed extensions, an endpoint processing tracks
-   from uncoordinated sources could encounter the same Property Type
-   value used with different semantics.
+   The MSF_EVENT_TIMELINE_HEADER Track property (Section 12.4.1) uses
+   Property Type value 0x7B, and the MSF_MEDIA_TIMELINE_INDEX Object
+   property (Section 12.3.1) uses Property Type value 0x7C.  Both fall
+   within the same range and likewise require no IANA action.
+   Implementers should note the caveat in [MOQT], Section 8.4 regarding
+   this range: because application-specific codepoints are not
+   coordinated across independently developed extensions, an endpoint
+   processing tracks from uncoordinated sources could encounter the same
+   Property Type value used with different semantics.
 
 14.4.  "MSF Compression Algorithms" registry
 
@@ -4234,9 +4370,9 @@ moqt://relay.example.com/moqt#msf:namespace--name&cat=eyJhbGciOiJFZERTQSJ9...
    [MVFTS]    Ugur, D., Gürel, Z., and A. C. Begen, "Subscriber-Side
               Multi-Variant Fast Track Switching for MOQT", Work in
               Progress, Internet-Draft, draft-ugur-moq-fast-switching-
-              00, 13 October 2026,
+              01, 15 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-ugur-moq-
-              fast-switching-00>.
+              fast-switching-01>.
 
    [RFC5905]  Mills, D., Martin, J., Ed., Burbank, J., and W. Kasch,
               "Network Time Protocol Version 4: Protocol and Algorithms
@@ -4264,6 +4400,219 @@ moqt://relay.example.com/moqt#msf:namespace--name&cat=eyJhbGciOiJFZERTQSJ9...
               draft-wilaw-moq-webvtt-msf-00, 6 July 2026,
               <https://datatracker.ietf.org/doc/html/draft-wilaw-moq-
               webvtt-msf-00>.
+
+Appendix A.  Change Log
+
+   RFC Editor's Note: Please remove this section prior to publication of
+   a final version of this document.
+
+A.1.  Changes since draft-ietf-moq-msf-02
+
+A.1.1.  Media timeline
+
+   *  Media timeline records are now divided into pages, with one page
+      per MOQT Group (Section 7.3).  The first Object of a Group no
+      longer repeats the full history of the track.  The publisher
+      chooses the number of records per page, which is not signaled and
+      may vary between pages.
+
+   *  Added the MSF_MEDIA_TIMELINE_INDEX Object property (0x7C)
+      (Section 12.3.1).  It is carried on the first Object of each Group
+      and lists the Group ID and first record of every accessible Group,
+      including the current one.
+
+   *  Added a subscriber procedure for retrieving the timeline: join at
+      the largest Group to obtain the latest Group, and FETCH of earlier
+      Groups located through the index (Section 7.3.1).
+
+A.2.  Changes since draft-ietf-moq-msf-01
+
+A.2.1.  Editorial and structural
+
+   *  Introduction rewritten to describe the problem MSF solves on top
+      of MOQT, summarize what MSF specifies, and clarify that relays do
+      not need to understand MSF.
+
+   *  Security Considerations section added (previously a placeholder).
+      It covers catalog integrity, key material in the catalog, metadata
+      exposure, authorization tokens, variable substitution, publish
+      tracks and connection URIs, resource exhaustion, timing
+      information and track naming.  New normative requirements include:
+      a trackBaseKey MUST NOT be carried in a catalog unless the catalog
+      is encrypted end-to-end so that only authorized subscribers can
+      read it, or delivered over a channel that relays cannot observe;
+      subscribers MUST bound decompressed object size; subscribers MUST
+      detect catalog reference cycles; and catalogs MUST be validated
+      after variable substitution.
+
+   *  Aligned with draft-ietf-moq-transport-23 terminology: header
+      extensions are now object properties, SUBSCRIBE_DONE is now
+      PUBLISH_DONE, and the PRIOR_GROUP_ID_GAP property replaces the
+      Prior Group ID Gap extension.  References were updated to current
+      versions of MOQT, LOC, C4M, MOQLOG, MOQMETRICS and
+      PrivacyPassAuth.
+
+   *  Catalog examples were corrected, and they now use "draft-02" as
+      the version string.
+
+A.2.2.  Media packaging and transmission
+
+   *  Added LOC to MOQT Stream mapping (Section 4.1.1).  Publishers
+      select "group" (default) or "object" mode, signaled via the new
+      streamMapping key, and subscribers MUST support both modes.  This
+      replaces the -01 requirement that each Object be mapped to a new
+      MOQT Stream.  Objects SHOULD be placed on Subgroup 0 unless the
+      mapping mode indicates otherwise.
+
+   *  Added Multi-Variant Fast Track Switching.  This consists of
+      publisher packaging requirements (Section 4.3) and a subscriber
+      switching procedure with switch-point calculation (Section 6.3),
+      and enables switching between alternate tracks with dissimilar
+      keyframe intervals.
+
+A.2.3.  Catalog
+
+   *  A catalog MAY now reference other catalogs, via a new "catalog"
+      packaging value.  Only the top-level catalog track MUST be named
+      "catalog".
+
+   *  The catalog track SHOULD have a higher publisher priority than the
+      tracks it describes.  Subscribers SHOULD use a higher subscriber
+      priority for the catalog subscription.
+
+   *  Added an "update" delta operation for modifying fields of an
+      existing track.  This removes the -01 rule that track attributes
+      are immutable once declared.  Delta updates MUST now carry
+      generatedAt and no other root fields.  Illogical operations, such
+      as adding an existing track or removing an unknown one, MUST cause
+      the catalog to be rejected.
+
+   *  Added a table of required fields per (packaging, role) pair
+      (Section 5.2.4.1).
+
+   *  Track namespace is now a '/'-delimited string that maps to MOQT
+      Track Namespace Fields, with 1-32 non-empty fields.  Malformed
+      values invalidate the catalog.  A declared namespace replaces,
+      rather than extends, the inherited one.  Track names MUST be non-
+      empty, and uniqueness now applies to the Full Track Name.
+
+   *  depends entries may now reference a renderGroup (JSON Number) as
+      well as a track name (JSON String).  Every entry MUST resolve, or
+      the catalog is invalid.
+
+   *  New track fields:
+
+      -  packagingMetadata (Section 5.2.5)
+
+      -  accessibleWindowTime (Section 5.2.45), which defines a DVR
+         window
+
+      -  keyframeSpacing (Section 5.2.46)
+
+   *  New "data" track role.
+
+   *  The track-level token field was removed.  Publish tracks now use
+      authInfo.  The connectionURI and encryption fields were added to
+      the track field table.
+
+   *  initDataList gains "track-property" and "object-property" types.
+      Its placement after the tracks array is relaxed from MUST to
+      SHOULD.
+
+   *  cipherSuite is now required only when encryptionScheme is "moq-
+      secure-objects".
+
+   *  targetLatency and timeline wallclock values are now defined
+      relative to when content entered the encoder.  The generatedAt
+      restriction for non-live content was removed.
+
+   *  Variable substitution: the restriction on variable-name characters
+      was removed, and '+', '/', '=' and '.' are now permitted in
+      values.  Fragment pairs are split at the first '='.  Name mapping
+      is applied after substitution.
+
+A.2.4.  Media timeline
+
+   *  A media timeline track MUST NOT mix the explicit and template
+      formats (-01 allowed both).  Entries are ordered by media time,
+      and Group IDs need not be sequential.
+
+   *  Catalog requirements now use the packaging field and drop the
+      mimeType requirement.
+
+   *  depends may reference renderGroups, with rules on when to
+      reference a renderGroup versus individual tracks.  Publishers MUST
+      update depends when a referenced track ceases.
+
+   *  Publishers SHOULD trim timelines to the accessible window, and
+      subscribers MUST apply accessibleWindowTime constraints.
+
+A.2.5.  Event timeline
+
+   *  Index keys changed from lowercase ('t', 'l', 'm') to uppercase
+      ('T', 'L', 'M').  The 'data' field may be any JSON value.
+
+   *  Added event timeline header data, carried in the new
+      MSF_EVENT_TIMELINE_HEADER track property (Section 12.4.1).
+
+   *  depends and mimeType are no longer required. depends MUST list any
+      media timeline tracks that the index references.
+
+   *  The mapping of records to Groups is now defined per eventType.
+      Sequential data SHOULD use independent objects at group start, and
+      history-independent data SHOULD use one record per Group.
+
+   *  Event timeline tracks may appear in publishTracks.
+
+   *  Added a media-time indexing example.
+
+   *  Well-known event types (Section 8.5) moved into this section.
+
+A.2.6.  Log and metrics tracks
+
+   *  Namespaces are now taken from the catalog namespace field via the
+      standard name mapping.  Track names are the ASCII decimal priority
+      or granularity level (previously a single binary byte).
+
+   *  Publish authorization uses authInfo instead of token.
+
+A.2.7.  Workflow
+
+   *  New section defining the mapping of catalog strings to MOQT byte
+      values (Section 11.2).  It specifies UTF-8 encoding with no
+      normalization or case folding, byte-exact comparison, prohibition
+      of unpaired surrogates and NUL in naming fields, prohibition of a
+      BOM at the beginning of the catalog document, and comparison of
+      raw MOQT bytes against mapped catalog bytes.
+
+   *  New wallclock time definition (Section 11.6): POSIX milliseconds
+      since the epoch, UTC-derived.  Clocks SHOULD be synchronized via
+      NTP or PTP.
+
+   *  The reserved fragment parameter "c4m" was renamed "cat".  The
+      namespace-name encoding section now clarifies its relationship to
+      catalog strings.
+
+   *  Ending a live broadcast now uses PUBLISH_DONE.
+
+A.2.8.  MSF properties and IANA
+
+   *  MSF_COMPRESSION was assigned type 0x78 (track and object).  It may
+      also be carried in FETCH_OK.
+
+   *  New initialization properties (Section 12.2): VIDEO_CONFIG (0x0D)
+      and AUDIO_CONFIG (0x0F) carry init data as track or object
+      properties.
+
+   *  IANA: a new "MOQT Streaming Format (MSF) Parameters" registry
+      group was added.
+
+      -  The "MSF Event Timeline Types" registry is now initially empty
+         and adds Designated Expert guidance.
+
+      -  MSF_COMPRESSION and MSF_EVENT_TIMELINE_HEADER use the
+         application-specific range and require no IANA action.  Draft
+         -01 requested registration.
 
 Acknowledgments
 
